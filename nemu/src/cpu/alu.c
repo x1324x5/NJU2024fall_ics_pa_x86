@@ -87,12 +87,11 @@ uint32_t alu_adc(uint32_t src, uint32_t dest, size_t data_size)
 #else
 	uint32_t ans=src+dest+cpu.eflags.CF;
     _OF_adc(src,dest,data_size);
-    _CF_adc(src,dest,data_size);
     ans=ans & (0xFFFFFFFF >> (32 - data_size));
     _ZF(ans);
     _32PF(ans);
     _SF(src+dest+cpu.eflags.CF,data_size);
-    // cpu.eflags.OF=0;
+    _CF_adc(src,dest,data_size);
     return ans;
 #endif
 }
