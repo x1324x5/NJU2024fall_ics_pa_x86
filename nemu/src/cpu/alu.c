@@ -9,7 +9,7 @@ void _ZF(uint32_t ans){
 
 void _32PF(uint32_t ans){
     int cnt=0;
-    for(int i=0;i<32;++i){
+    for(int i=0;i<8;++i){
         if((ans>>i)&1)
             cnt++;
     }
