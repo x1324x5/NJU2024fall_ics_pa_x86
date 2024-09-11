@@ -38,7 +38,10 @@ uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
 	return __ref_alu_add(src, dest, data_size);
 #else
     uint32_t ans=src+dest;
-    if(ans<src)
+    uint32_t src_=(src>>(data_size-1))&1;
+    uint32_t des_=(dest>>(data_size-1))&1;
+    uint32_t ans_=(ans>>(data_size-1))&1;
+    if((src_ ==des_)&& (ans_ != src_))
         cpu.eflags.OF=1;
     else
         cpu.eflags.OF=0;
