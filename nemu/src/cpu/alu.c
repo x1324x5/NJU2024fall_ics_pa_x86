@@ -18,16 +18,22 @@ void _32PF(uint32_t ans){
     else
         cpu.eflags.PF=1;
 }
+void _CF_add(uint32_t src,uint32_t dest,size_t data_size){
+    uint32_t x=(src&0xFFFFFFFF>>(32-data_size));
+    uint32_t y=(dest&0xFFFFFFFF>>(32-data_size));
+    uint32_t z=((x+y)&0xFFFFFFFF>>(32-data_size));
+    if((z&0xFFFFFFFF>>(32-data_size))<x)
+        cpu.eflags.CF=1;
+    else
+        cpu.eflags.CF=0;
+}
 uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
 {
 #ifdef NEMU_REF_ALU
 	return __ref_alu_add(src, dest, data_size);
 #else
     uint32_t ans=src+dest;
-    if (ans<src)
-        cpu.eflags.CF=1;
-    else
-        cpu.eflags.CF=0;
+    _CF_add(src,dest,data_size);
     ans=ans & (0xFFFFFFFF >> (32 - data_size));
     _ZF(ans);
     _32PF(ans);
