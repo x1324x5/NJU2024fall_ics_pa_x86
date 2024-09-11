@@ -1,18 +1,36 @@
 #include "cpu/cpu.h"
 
+void _ZF(uint32_t ans){
+    cpu.eflags.ZF=(ans==0);
+}
+
+void _32PF(uint32_t ans){
+    int cnt=0;
+    for(int i=0;i<32;++i){
+        if((ans>>i)&1)
+            cnt++;
+    }
+    if(cnt)
+        cpu.eflags.PF=1;
+    else
+        cpu.eflags.PF=0;
+}
 uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
 {
 #ifdef NEMU_REF_ALU
 	return __ref_alu_add(src, dest, data_size);
 #else
     uint32_t ans=src+dest;
+    ans=ans & ((1<<data_size)-1);
     if (ans<src){
         cpu.eflags.CF=1;
     }
+    _ZF(ans);
+    _32PF(ans);
     if(data_size<32){
-    return (ans)& ((1<<data_size)-1);
-    }
     return ans;
+    }
+    return src+dest;
     
 // 	return 0;
 #endif
