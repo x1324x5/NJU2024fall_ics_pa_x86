@@ -24,7 +24,7 @@ typedef struct
 			uint32_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
 		};
 	};
-}CPU_STATE;
+} CPU_STATE;
 	// EIP
 	uint32_t eip;
 
@@ -83,7 +83,7 @@ typedef struct
 #else
 	uint8_t dummy_intr[7];
 #endif
-} CPU_STATE;
+
 
 enum
 {
