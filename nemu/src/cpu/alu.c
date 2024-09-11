@@ -11,9 +11,9 @@ void _32PF(uint32_t ans){
             cnt++;
     }
     if(cnt)
-        cpu.eflags.PF=1;
-    else
         cpu.eflags.PF=0;
+    else
+        cpu.eflags.PF=1;
 }
 uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
 {
