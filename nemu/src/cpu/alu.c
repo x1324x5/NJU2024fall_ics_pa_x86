@@ -25,7 +25,7 @@ uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
     if (ans<src)
         cpu.eflags.CF=1;
     else
-        cpu.eflags.CF=0'
+        cpu.eflags.CF=0;
     _ZF(ans);
     _32PF(ans);
     if(data_size<32){
