@@ -23,9 +23,9 @@ void _CF_add(uint32_t src,uint32_t dest,size_t data_size){
     uint32_t y=(dest&0xFFFFFFFF>>(32-data_size));
     uint32_t z=((x+y)&0xFFFFFFFF>>(32-data_size));
     if((z&0xFFFFFFFF>>(32-data_size))<x)
-        cpu.eflags.CF=1,cpu.eflags.OF=1;
+        cpu.eflags.CF=1;
     else
-        cpu.eflags.CF=0,cpu.eflags.OF=0;
+        cpu.eflags.CF=0;
 }
 void _SF(uint32_t ans,size_t data_size){
     ans=ans & (0xFFFFFFFF >> (32 - data_size));
@@ -43,6 +43,7 @@ uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
     _ZF(ans);
     _32PF(ans);
     _SF(src+dest,data_size);
+    cpu.eflags.OF=0;
     return ans;
     
 // 	return 0;
