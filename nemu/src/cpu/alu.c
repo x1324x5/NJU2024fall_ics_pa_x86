@@ -8,9 +8,12 @@ uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
     uint32_t ans=src+dest;
     if (ans<src){
         cpu.eflags.CF=1;
-        cpu.eflags.OF=1;
     }
-    return (src+dest)& ((1<<data_size)-1);
+    if(data_size<32){
+    return (ans)& ((1<<data_size)-1);
+    }
+    return ans;
+    
 // 	return 0;
 #endif
 }
