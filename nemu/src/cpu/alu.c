@@ -1,7 +1,10 @@
 #include "cpu/cpu.h"
 
 void _ZF(uint32_t ans){
-    cpu.eflags.ZF=(ans==0);
+    if(ans==0)
+        cpu.eflags.ZF=1;
+    else
+        cpu.eflags.ZF=0;
 }
 
 void _32PF(uint32_t ans){
