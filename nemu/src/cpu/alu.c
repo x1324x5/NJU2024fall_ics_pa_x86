@@ -58,7 +58,29 @@ uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
     return ans;
 #endif
 }
-
+void _OF_adc(uint32_t src,uint32_t dest,size_t data_size){
+    uint32_t ans=src+dest+cpu.eflags.CF;
+    uint32_t src_=(src>>(data_size-1))&1;
+    uint32_t des_=(dest>>(data_size-1))&1;
+    uint32_t ans_=(ans>>(data_size-1))&1;
+    if((src_ ==des_)&& (ans_ != src_))
+        cpu.eflags.OF=1;
+    else
+        cpu.eflags.OF=0;
+}
+void _CF_adc(uint32_t src,uint32_t dest,size_t data_size){
+    uint32_t x=(src&0xFFFFFFFF>>(32-data_size));
+    uint32_t y=(dest&0xFFFFFFFF>>(32-data_size));
+    uint32_t z=((x+y+cpu.eflags.CF)&(0xFFFFFFFF>>(32-data_size)));
+    if(z==x && cpu.eflags.CF==1)
+        cpu.eflags.CF=1;
+    else if (z==x && cpu.eflags.CF=0)
+        cpu.eflags.CF=0;
+    else if (z<x)
+        cpu.eflags.CF=1;
+    else
+        cpu.eflags.CF=0;
+}
 uint32_t alu_adc(uint32_t src, uint32_t dest, size_t data_size)
 {
 #ifdef NEMU_REF_ALU
@@ -69,8 +91,8 @@ uint32_t alu_adc(uint32_t src, uint32_t dest, size_t data_size)
 	_ZF(ans);
 	_SF(ans,data_size);
 	_32PF(ans);
-	_OF_add(src+cpu.eflags.CF,dest,data_size);
-	_CF_add(src+cpu.eflags.CF,dest,data_size);
+	_OF_adc(src,dest,data_size);
+	_CF_adc(src,dest,data_size);
 	return ans;
 #endif
 }
