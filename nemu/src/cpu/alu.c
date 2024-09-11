@@ -27,6 +27,11 @@ void _CF_add(uint32_t src,uint32_t dest,size_t data_size){
     else
         cpu.eflags.CF=0;
 }
+void _SF(uint32_t ans,size_t data_size){
+    ans=ans & (0xFFFFFFFF >> (32 - data_size));
+    ans=ans >> (data_size-1);
+    cpu.eflags.SF=ans;
+}
 uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
 {
 #ifdef NEMU_REF_ALU
@@ -37,6 +42,7 @@ uint32_t alu_add(uint32_t src, uint32_t dest, size_t data_size)
     ans=ans & (0xFFFFFFFF >> (32 - data_size));
     _ZF(ans);
     _32PF(ans);
+    _SF(src+dest);
     return ans;
     
 // 	return 0;
