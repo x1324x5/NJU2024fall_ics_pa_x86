@@ -13,7 +13,7 @@ void _32PF(uint32_t ans){
         if((ans>>i)&1)
             cnt++;
     }
-    if(cnt%2)
+    if(cnt%2==1)
         cpu.eflags.PF=0;
     else
         cpu.eflags.PF=1;
