@@ -7,11 +7,11 @@
 typedef struct
 {
 	// general purpose registers
-	struct
+	union
 	{
-		struct
+		union
 		{
-			struct
+			union
 			{
 				uint32_t _32;
 				uint16_t _16;
@@ -23,7 +23,7 @@ typedef struct
 		{ // do not change the order of the registers
 			uint32_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
 		};
-	};
+	}CPU_STATE;
 
 	// EIP
 	uint32_t eip;
@@ -53,22 +53,7 @@ typedef struct
 		};
 		uint32_t val;
 	} eflags;
-typedef struct 
-{
-	union {
-		union {
-			union {
-				uint32_t _32;
-				uint16_t _16;
-				uint8_t _8[2];
-			};
-			uint32_t val;
-		} gpr[8];
-		struct { // do not change the order of the registers
-			uint32_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
-		};
-	};
-} CPU_STATE;
+
 #ifdef IA32_SEG
 	GDTR gdtr; // GDTR, todo: define type GDTR
 	// segment registers, todo: define type SegReg
