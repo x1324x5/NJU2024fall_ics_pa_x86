@@ -136,14 +136,47 @@ uint32_t alu_sub(uint32_t src, uint32_t dest, size_t data_size)
 #endif
 }
 
+void _OF_sbb(uint32_t src,uint32_t dest,size_t data_size){
+    uint32_t _dest=(dest>>(data_size-1))&1;
+    uint32_t _src=(src>>(data_size-1))&1;
+    uint32_t _ans=((dest-src-cpu.eflags.CF)>>(data_size-1))&1;
+    if(_dest==_src){
+        cpu.eflags.OF=0;
+    }
+    else{
+        if(_dest!=_ans){
+            cpu.eflags.OF=1;
+        }
+        else{
+            cpu.eflags.OF=0;
+        }
+    }
+}
+void _CF_sbb(uint32_t src,uint32_t dest,size_t data_size){
+    uint32_t x=(src&0xFFFFFFFF>>(32-data_size));
+    uint32_t y=(dest&0xFFFFFFFF>>(32-data_size));
+    uint32_t z=((y-x-cpu.eflags.CF)&(0xFFFFFFFF>>(32-data_size)));
+    if(z==x && cpu.eflags.CF==1)
+        cpu.eflags.CF=1;
+    else if (z==x && cpu.eflags.CF==0)
+        cpu.eflags.CF=0;
+    else if (z<x)
+        cpu.eflags.CF=1;
+    else
+        cpu.eflags.CF=0;
+}
 uint32_t alu_sbb(uint32_t src, uint32_t dest, size_t data_size)
 {
 #ifdef NEMU_REF_ALU
 	return __ref_alu_sbb(src, dest, data_size);
 #else
-	printf("\e[0;31mPlease implement me at alu.c\e[0m\n");
-	fflush(stdout);
-	assert(0);
+	uint64_t ans=dest-src-cpu.eflags.CF;
+	ans&=(0xFFFFFFFF>>(32-data_size));
+	_ZF(ans);
+	_SF(ans,data_size);
+	_32PF(ans);
+    _OF_sbb(src,dest,data_size);
+    _CF_sbb(src,dest,data_size);
 	return 0;
 #endif
 }
