@@ -357,7 +357,7 @@ uint32_t alu_sal(uint32_t src, uint32_t dest, size_t data_size)
 	_ZF(ans);
 	_SF(ans,data_size);
 	_32PF(ans);
-	
+	cpu.eflags.CF=(dest>>(data_size-src))&1;
 	return ans;
 #endif
 }
