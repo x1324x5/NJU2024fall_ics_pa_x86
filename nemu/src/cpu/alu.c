@@ -311,7 +311,6 @@ uint32_t alu_shl(uint32_t src, uint32_t dest, size_t data_size)
 	_ZF(pre_ans);
 	_SF(pre_ans,data_size);
 	_32PF(pre_ans);
-// 	cpu.eflags.OF=0;
 	cpu.eflags.CF=((base>>(data_size-src))&1);
 	return pre_ans;
 #endif
@@ -322,9 +321,13 @@ uint32_t alu_shr(uint32_t src, uint32_t dest, size_t data_size)
 #ifdef NEMU_REF_ALU
 	return __ref_alu_shr(src, dest, data_size);
 #else
-	printf("\e[0;31mPlease implement me at alu.c\e[0m\n");
-	fflush(stdout);
-	assert(0);
+	uint32_t base=dest&(0xFFFFFFFF>>(32-data_size));
+	uint32_t pre_ans=base>>src;
+	pre_ans&=(0xFFFFFFFF>>(32-data_size));
+	_ZF(pre_ans);
+	_SF(pre_ans,data_size);
+	_32PF(pre_ans);
+	cpu.eflags.CF=0;
 	return 0;
 #endif
 }
