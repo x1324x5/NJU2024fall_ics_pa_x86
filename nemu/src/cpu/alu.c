@@ -260,10 +260,13 @@ uint32_t alu_and(uint32_t src, uint32_t dest, size_t data_size)
 #ifdef NEMU_REF_ALU
 	return __ref_alu_and(src, dest, data_size);
 #else
-	printf("\e[0;31mPlease implement me at alu.c\e[0m\n");
-	fflush(stdout);
-	assert(0);
-	return 0;
+    uint32_t ans=(src&dest)&(0xFFFFFFFF>>(32-data_size));
+    _ZF(ans);
+    _32PF(ans);
+    _SF(ans,data_size);
+    cpu.eflags.OF=0;
+    cpu.eflags.CF=0;
+	return (src&dest)&(0xFFFFFFFF>>(32-data_size));
 #endif
 }
 
