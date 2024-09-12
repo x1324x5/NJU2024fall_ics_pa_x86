@@ -328,7 +328,7 @@ uint32_t alu_shr(uint32_t src, uint32_t dest, size_t data_size)
 	_SF(pre_ans,data_size);
 	_32PF(pre_ans);
 	cpu.eflags.CF=0;
-	return 0;
+	return pre_ans;
 #endif
 }
 
