@@ -96,16 +96,43 @@ uint32_t alu_adc(uint32_t src, uint32_t dest, size_t data_size)
 	return ans;
 #endif
 }
-
+void _OF_sub(uint32_t src,uint32_t dest,size_t data_size){
+    uint32_t _dest=(dest>>(data_size-1))&1;
+    uint32_t _src=(src>>(data_size-1))&1;
+    uint32_t _ans=((dest-src)>>(data_size-1))&1;
+    if(_dest==_src){
+        cpu.eflags.OF=0;
+    }
+    else{
+        if(_dest!= _ans){
+            cpu.eflags.OF=1;
+        }
+        else{
+            cpu.eflags.OF=0;
+        }
+    }
+}
+void _CF_sub(uint32_t src,uint32_t dest,size_t data_size){
+    uint32_t x=(src&0xFFFFFFFF>>(32-data_size));
+    uint32_t y=(dest&0xFFFFFFFF>>(32-data_size));
+    if(y<x)
+        cpu.eflags.CF=1;
+    else
+        cpu.eflags.CF=0;
+}
 uint32_t alu_sub(uint32_t src, uint32_t dest, size_t data_size)
 {
 #ifdef NEMU_REF_ALU
 	return __ref_alu_sub(src, dest, data_size);
 #else
-	printf("\e[0;31mPlease implement me at alu.c\e[0m\n");
-	fflush(stdout);
-	assert(0);
-	return 0;
+	uint32_t ans=src-dest;
+	ans&=(0xFFFFFFFF>>(32-data_size));
+	_ZF(ans);
+	_SF(ans,data_size);
+	_32PF(ans);
+	_OF_sub(src,dest,data_size);
+	_CF_sub(src,dest,data_size);
+	return ans;
 #endif
 }
 
