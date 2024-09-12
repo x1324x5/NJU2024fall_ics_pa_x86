@@ -181,15 +181,47 @@ uint32_t alu_sbb(uint32_t src, uint32_t dest, size_t data_size)
 #endif
 }
 
+void _64ZF(uint64_t ans){
+    if(ans==0)
+	    cpu.eflags.ZF=1;
+	else
+	    cpu.eflags.ZF=0;
+}
+void _64SF(uint64_t ans,size_t data_size){
+    ans=ans&(0xFFFFFFFF>>(64-data_size));
+    ans=ans>>(data_size-1);
+    cpu.eflags.SF=ans;
+}
+void _64PF(uint64_t ans){
+    int cnt=0;
+    for(int i=0;i<8;++i){
+        if((ans>>i)&1)
+            cnt++;
+    }
+    if(cnt%2==1)
+        cpu.eflags.PF=0;
+    else
+        cpu.eflags.PF=1;
+}
 uint64_t alu_mul(uint32_t src, uint32_t dest, size_t data_size)
 {
 #ifdef NEMU_REF_ALU
 	return __ref_alu_mul(src, dest, data_size);
 #else
-	printf("\e[0;31mPlease implement me at alu.c\e[0m\n");
-	fflush(stdout);
-	assert(0);
-	return 0;
+	uint64_t _src=src,_dest=dest;
+	uint64_t ans=_src*_dest;
+	if((ans>>data_size)!=0){
+	    cpu.eflags.OF=1;
+	    cpu.eflags.CF=1;
+	}
+	else{
+	    cpu.eflags.CF=0;
+	    cpu.eflags.OF=0;
+	}
+	_64ZF(ans);
+	_64SF(ans,data_size);
+	_64PF(ans);
+	return ans;
 #endif
 }
 
