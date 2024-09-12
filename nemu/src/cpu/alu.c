@@ -309,7 +309,7 @@ uint32_t alu_shl(uint32_t src, uint32_t dest, size_t data_size)
 	uint32_t pre_ans=base<<src;
 	pre_ans&=(0xFFFFFFFF>>(32-data_size));
 	dest=(dest>>data_size)<<data_size;
-	uint32_t ans=dest^pre_ans;
+	uint32_t ans=dest|pre_ans;
 	_ZF(ans&(0xFFFFFFFF>>(32-data_size)));
 	_SF(ans&(0xFFFFFFFF>>(32-data_size)),data_size);
 	_32PF(ans&(0xFFFFFFFF>>(32-data_size)));
