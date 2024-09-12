@@ -230,10 +230,20 @@ int64_t alu_imul(int32_t src, int32_t dest, size_t data_size)
 #ifdef NEMU_REF_ALU
 	return __ref_alu_imul(src, dest, data_size);
 #else
-	printf("\e[0;31mPlease implement me at alu.c\e[0m\n");
-	fflush(stdout);
-	assert(0);
-	return 0;
+	int64_t _src=src,_dest=dest;
+	int64_t ans=_src*_dest;
+	_64PF(ans);
+	_64ZF(ans);
+	_64SF(ans,data_size);
+	uint64_t sig=(ans>>(data_size-1))&(0xFFFFFFFFFFFFFFFF>>(64-data_size));
+	if ((sig==1 && ((ans>>data_size)==0xFFFFFFFFFFFFFFFF)>>(64-data_size))||(sig==0 && (ans>>data_size==0))){
+	    cpu.eflags.OF=0;
+	    cpu.eflags.CF=0;
+	}
+	else{
+	    cpu.eflags.CF=1;
+	    cpu.eflags.OF=1;
+	}
 #endif
 }
 
