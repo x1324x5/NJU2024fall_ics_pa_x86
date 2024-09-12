@@ -342,8 +342,15 @@ uint32_t alu_sar(uint32_t src, uint32_t dest, size_t data_size)
 	uint32_t pre_ans=(base>>src);
 	uint32_t ans=pre_ans;
 	if(sig==1){
-	    
+	    uint32_t tmp=(0xFFFFFFFF<<(data_size-src));
+	    tmp&=(0xFFFFFFFF>>(32-data_size));
+	    ans=pre_ans|tmp;
 	}
+	_ZF(ans);
+	_SF(ans,data_size);
+	_32PF(ans);
+	cpu.eflags.CF=(base>>(src-1))&1;
+	return ans;
 #endif
 }
 
