@@ -315,7 +315,7 @@ uint32_t alu_shl(uint32_t src, uint32_t dest, size_t data_size)
 	_32PF(ans&(0xFFFFFFFF>>(32-data_size)));
 	cpu.eflags.OF=0;
 	cpu.eflags.CF=0;
-	return ans;
+	return pre_ans;
 #endif
 }
 
