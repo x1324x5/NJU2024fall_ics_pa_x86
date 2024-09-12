@@ -177,7 +177,7 @@ uint32_t alu_sbb(uint32_t src, uint32_t dest, size_t data_size)
 	_32PF(ans);
     _OF_sbb(src,dest,data_size);
     _CF_sbb(src,dest,data_size);
-	return 0;
+	return ans;
 #endif
 }
 
