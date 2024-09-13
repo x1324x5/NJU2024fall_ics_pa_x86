@@ -286,7 +286,7 @@ int32_t alu_imod(int64_t src, int64_t dest)
 	return __ref_alu_imod(src, dest);
 #else
 	assert(src!=0);
-	return int32_t(dest%src);
+	return (int32_t)(dest%src);
 #endif
 }
 
