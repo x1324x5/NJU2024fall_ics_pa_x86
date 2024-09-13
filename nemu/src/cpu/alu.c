@@ -278,7 +278,7 @@ uint32_t alu_mod(uint64_t src, uint64_t dest)
 	return __ref_alu_mod(src, dest);
 #else
 	assert(src!=0);
-	return uint32_t(dest%src);
+	return (uint32_t)(dest%src);
 #endif
 }
 
