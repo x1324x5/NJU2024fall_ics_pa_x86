@@ -22,9 +22,9 @@ inline uint32_t internal_normalize(uint32_t sign, int32_t exp, uint64_t sig_grs)
 		{
 
 			/* TODO: shift right, pay attention to sticky bit*/
-			int _r=(sig_grs>>1)&1,_s=sig_grs&1;
+			int _s=sig_grs&1;
 			sig_grs>>=1;
-			if (_r==1|| _s==1)
+			if (_s==1)
 			    sig_grs|=1;
 			exp+=1;
 		}
@@ -41,9 +41,9 @@ inline uint32_t internal_normalize(uint32_t sign, int32_t exp, uint64_t sig_grs)
 			// we have a denormal here, the exponent is 0, but means 2^-126,
 			// as a result, the significand should shift right once more
 			/* TODO: shift right, pay attention to sticky bit*/
-			int _r=(sig_grs>>1)&1,_s=sig_grs&1;
+			int _s=sig_grs&1;
 			sig_grs>>=1;
-			if (_r==1|| _s==1)
+			if (_s==1)
 			    sig_grs|=1;
 		}
 		if (exp < 0)
@@ -67,9 +67,9 @@ inline uint32_t internal_normalize(uint32_t sign, int32_t exp, uint64_t sig_grs)
 		{
 			// denormal
 			/* TODO: shift right, pay attention to sticky bit*/
-			int _r=(sig_grs>>1)&1,_s=sig_grs&1;
+			int _s=sig_grs&1;
 			sig_grs>>=1;
-			if (_r==1|| _s==1)
+			if (_s==1)
 			    sig_grs|=1;
 		}
 	}
