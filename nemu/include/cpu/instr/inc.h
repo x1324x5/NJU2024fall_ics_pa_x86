@@ -3,5 +3,5 @@
 /*
 Put the declarations of `inc' instructions here.
 */
-
+make_instr_func(inc_r_v);
 #endif

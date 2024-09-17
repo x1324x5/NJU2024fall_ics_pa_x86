@@ -2,3 +2,15 @@
 /*
 Put the implementations of `cmp' instructions here.
 */
+static void instr_execute_2op()
+{
+    operand_read(&opr_src);
+    operand_read(&opr_dest);
+    alu_sub(opr_src.val,opr_dest.val);
+}
+make_instr_impl_2op(cmp,r,rm,b);
+make_instr_impl_2op(cmp,r,rm,v);
+make_instr_impl_2op(cmp,rm,r2,b);
+make_instr_impl_2op(cmp,rm,r2,v);
+make_instr_impl_2op(cmp,i,a,b);
+make_instr_impl_2op(cmp,i,a,v);

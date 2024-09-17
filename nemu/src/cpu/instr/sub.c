@@ -2,3 +2,16 @@
 /*
 Put the implementations of `sub' instructions here.
 */
+static void instr_execute_2op()
+{
+    operand_read(&opr_src);
+    operand_read(&opr_dest);
+    opr_dest.val=alu_sub(opr_src.val,opr_dest.val);
+    operand_write(&opr_dest);
+}
+make_instr_impl_2op(sub,r,rm,b);
+make_instr_impl_2op(sub,r,rm,v);
+make_instr_impl_2op(sub,rm,r2,b);
+make_instr_impl_2op(sub,rm,r2,v);
+make_instr_impl_2op(sub,i,a,b);
+make_instr_impl_2op(sub,i,a,v);
