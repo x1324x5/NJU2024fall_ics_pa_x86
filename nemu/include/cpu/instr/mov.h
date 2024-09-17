@@ -1,6 +1,8 @@
 #ifndef __INSTR_MOV_H__
 #define __INSTR_MOV_H__
 
+int mov_i2r_b(uint32_t eip, uint8_t opcode);
+
 make_instr_func(mov_r2rm_b);
 make_instr_func(mov_r2rm_v);
 make_instr_func(mov_rm2r_b);
