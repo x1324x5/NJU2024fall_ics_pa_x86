@@ -3,5 +3,6 @@
 /*
 Put the declarations of `ret' instructions here.
 */
-
+make_instr_func(ret_near_imm16);
+make_instr_func(ret_near);
 #endif
