@@ -4,7 +4,7 @@ Put the implementations of `pop' instructions here.
 */
 static void instr_execute_1op(){
     OPERAND pop_opr;
-    operand.read(&opr_dest);
+    operand_read(&opr_dest);
     pop_opr.type=OPR_MEM;
     pop_opr.data_size=opr_dest.data_size;
     pop_opr.sreg=SREG_SS;
@@ -29,4 +29,5 @@ make_instr_func(popa){
         regs[i]=po.val;
         cpu.esp+=size;
     }
+    return len;
 }
