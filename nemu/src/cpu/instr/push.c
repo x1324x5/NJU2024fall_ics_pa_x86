@@ -4,7 +4,7 @@ Put the implementations of `push' instructions here.
 */
 static void instr_execute_1op(){
     operand_read(&opr_src);
-    cpu.esp-=opr_src.datasize/8;
+    cpu.esp-=opr_src.data_size/8;
     OPERAND tmp_p;
     tmp_p.type=OPR_MEM;
     tmp_p.data_size=opr_src.data_size;
