@@ -20,14 +20,28 @@ make_instr_func(popa){
     po.type=OPR_MEM;
     po.data_size=size*8;
     po.sreg=SREG_SS;
-    uint32_t reg_s[8]={cpu.edi,cpu.esi,cpu.ebp,0,cpu.ebx,cpu.edx,cpu.ecx,cpu.eax};
-    for(int i=0;i<8;++i){
-        if (i==3)
-            continue;
-        po.addr=cpu.esp;
-        operand_read(&po);
-        reg_s[i]=po.val;
-        cpu.esp+=size;
-    }
+    po.addr = cpu.esp;
+    operand_read(&po); cpu.edi = po.val; cpu.esp += size;
+
+    po.addr = cpu.esp;
+    operand_read(&po); cpu.esi = po.val; cpu.esp += size;
+
+    po.addr = cpu.esp;
+    operand_read(&po); cpu.ebp = po.val; cpu.esp += size; 
+    po.addr = cpu.esp;  
+    operand_read(&po);
+    cpu.esp += size;
+
+    po.addr = cpu.esp;
+    operand_read(&po); cpu.ebx = po.val; cpu.esp += size; 
+
+    po.addr = cpu.esp;
+    operand_read(&po); cpu.edx = po.val; cpu.esp += size; 
+
+    po.addr = cpu.esp;
+    operand_read(&po); cpu.ecx = po.val; cpu.esp += size;
+
+    po.addr = cpu.esp;
+    operand_read(&po); cpu.eax = po.val; cpu.esp += size;
     return len;
 }
