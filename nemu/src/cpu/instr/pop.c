@@ -16,7 +16,7 @@ static void instr_execute_1op(){
 make_instr_impl_1op(pop,r,v);
 make_instr_func(popa){
     OPERAND po;
-    int len=1,size=2;
+    int len=1,size=data_size/8;
     po.type=OPR_MEM;
     po.data_size=size*8;
     po.sreg=SREG_SS;
