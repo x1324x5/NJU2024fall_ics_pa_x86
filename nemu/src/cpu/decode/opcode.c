@@ -150,9 +150,6 @@ instr_func group_x87_de_entry[8] =
 instr_func group_x87_df_entry[8] =
     {inv, inv, inv, inv, x87_fnstsw, x87_fucomip, x87_fcomip, inv};
 
-instr_func group_x87_df_entry[8] =
-    {inv, inv, inv, inv, x87_fnstsw, x87_fucomip, x87_fcomip, inv};
-
 instr_func opcode_2_byte_entry[256] = {
     /* 0x00 - 0x03*/ inv, group_7, inv, inv,
     /* 0x04 - 0x07*/ inv, inv, inv, inv,
