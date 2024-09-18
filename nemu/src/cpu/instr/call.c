@@ -22,6 +22,7 @@ make_instr_func(call_near){
     cpu.eip+=sign_ext(rel.val,data_size);
     printf("----3-----\n");
     print_asm_1("call", "",1+data_size/8,&rel);
+    printf("----4-----\n");
     return 1+data_size/8;
 }
 make_instr_func(call_near_indirect){
