@@ -14,6 +14,7 @@ static void instr_execute_1op(){
     operand_write(&tmp_p);
 }
 make_instr_impl_1op(push,r,v);
+make_instr_impl_1op(push,rm,v);
 make_instr_func(pusha){
     int datasize=cpu.eflags.DF?16:32;
     int len=1;

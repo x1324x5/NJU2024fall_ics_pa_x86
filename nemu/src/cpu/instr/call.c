@@ -21,3 +21,19 @@ make_instr_func(call_near){
     print_asm_1("call", "",1+data_size/8,&rel);
     return 1+data_size/8;
 }
+make_instr_func(call_near_indirect){
+    OPERAND rm;
+    int len=modrm_rm(eip+1,&rm);
+    operand_read(&rm);
+    uint32_t r=eip+1+len;
+    cpu.esp-=4;
+    OPERAND ret_;
+    ret_.type=OPR_MEM;
+    ret_.addr=cpu.esp;
+    ret_.sreg=SREG_SS;
+    ret_.data_size=32;
+    ret_.val=r;
+    operand_write(&ret_);
+    cpu.eip=rm.val;
+    return len+1;
+}
