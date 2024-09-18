@@ -170,7 +170,7 @@ static inline bool inv_cc();
 	cpu.eflags.ZF==1
 
 #define condition_a \
-	cpu.eflags.CF==0 &&cpu.eflags.ZF==0
+	inv_cc()
 
 #define condition_ae \
 	cpu.eflags.CF==0
@@ -206,7 +206,7 @@ static inline bool inv_cc();
 	cpu.eflags.SF==0
 
 #define condition_g \
-	inv_cc()
+	cpu.eflags.ZF==0 && cpu.eflags.SF==cpu.eflags.OF
 
 #define condition_ge \
 	cpu.eflags.SF==cpu.eflags.OF
@@ -226,7 +226,7 @@ static inline bool inv_cc();
 static inline bool inv_cc()
 {
 	printf("Please implement cc condition in instr_helper.h\n");
-	printf("-------------------------------------------------------------------\n");
+	printf("-----------------------------------------------------------------\n");
 	fflush(stdout);
 	assert(0);
 	return false;
