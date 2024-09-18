@@ -43,8 +43,6 @@ make_instr_func(jmp_far_imm){
     seg.data_size=16;
     seg.sreg=SREG_CS;
     operand_read(&seg);
-    cpu.segReg[SREG_CS].val=seg.val;
-    load_sreg(SREG_CS);
     cpu.eip=offset.val;
     
     print_asm_2("jmp","",7,&offset,&seg);
