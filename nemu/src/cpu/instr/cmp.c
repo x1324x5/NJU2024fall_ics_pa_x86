@@ -6,7 +6,7 @@ static void instr_execute_2op()
 {
     operand_read(&opr_src);
     operand_read(&opr_dest);
-    printf("src:%u dest:%u\n",opr_src.val,opr_dest.val);
+    printf("src:%u dest:%u ZF:%d\n",opr_src.val,opr_dest.val,cpu.eflags.ZF);
     alu_sub(opr_src.val,opr_dest.val,opr_dest.data_size);
 }
 make_instr_impl_2op(cmp,r,rm,b);
