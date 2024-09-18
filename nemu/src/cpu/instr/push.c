@@ -7,7 +7,7 @@ static void instr_execute_1op(){
     cpu.esp-=opr_src.datasize/8;
     OPERAND tmp_p;
     tmp_p.type=OPR_MEM;
-    tmp_p.data_size=opr_src.datasize;
+    tmp_p.data_size=opr_src.data_size;
     tmp_p.addr=cpu.esp;
     tmp_p.sreg=SREG_SS;
     tmp_p.val=opr_src.val;
@@ -23,7 +23,7 @@ make_instr_func(pusha){
         cpu.esp-=datasize/8;
         OPERAND pu;
         pu.type=OPR_MEM;
-        pu.data_size=datasize;
+        pu.data_size=data_size;
         pu.addr=cpu.esp;
         pu.sreg=SREG_SS;
         pu.val=regs[i];
