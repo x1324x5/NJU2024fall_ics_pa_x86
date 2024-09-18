@@ -209,13 +209,13 @@ static inline bool inv_cc();
 	cpu.eflags.ZF==0 && cpu.eflags.SF==cpu.eflags.OF
 
 #define condition_ge \
-	cpu.eflags.SF==cpu.eflags.OF
+	inv_cc()
 
 #define condition_l \
 	cpu.eflags.SF!=cpu.eflags.OF
 
 #define condition_le \
-	inv_cc()
+	cpu.eflags.ZF==1 || cpu.eflags.SF!=cpu.eflags.OF
 
 #define condition_ecxz \
 	cpu.ecx == 0
