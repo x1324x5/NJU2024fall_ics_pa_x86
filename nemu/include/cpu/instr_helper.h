@@ -167,13 +167,13 @@ void print_asm_3(char *instr, char *suffix, uint8_t len, OPERAND *opr_1, OPERAND
 static inline bool inv_cc();
 
 #define condition_e \
-	inv_cc()
+	cpu.eflags.ZF==1
 
 #define condition_a \
 	cpu.eflags.CF==0 &&cpu.eflags.ZF==0
 
 #define condition_ae \
-	cpu.eflags.CF==0
+	inv_cc()
 
 #define condition_b \
 	cpu.eflags.CF==1
