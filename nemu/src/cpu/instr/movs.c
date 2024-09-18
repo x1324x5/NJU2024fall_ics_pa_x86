@@ -2,6 +2,7 @@
 
 make_instr_func(movs_v)
 {
+    printf("-------------------------------You are here------------\n");
 	OPERAND msi, mdi;
 	msi.type = mdi.type = OPR_MEM;
 	msi.sreg = mdi.sreg = SREG_DS;
@@ -21,7 +22,7 @@ make_instr_func(movs_v)
 
 make_instr_func(movs_b)
 {
-    printf("-------------------------------You are here------------\n");
+    
 	OPERAND msi, mdi;
 	msi.type = mdi.type = OPR_MEM;
 	msi.sreg = mdi.sreg = SREG_DS;
