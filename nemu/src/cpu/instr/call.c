@@ -4,7 +4,7 @@ Put the implementations of `call' instructions here.
 */
 make_instr_func(call_near){
     OPERAND rel;
-    rel.type=OPR_IMM;
+    rel.type=OPR_MEM;
     rel.data_size=data_size;
     rel.sreg=SREG_CS;
     rel.addr=eip+1;
@@ -12,7 +12,7 @@ make_instr_func(call_near){
     uint32_t r=eip+1+data_size/8;
     cpu.esp-=data_size/8;
     OPERAND ret_;
-    ret_.type=OPR_IMM;
+    ret_.type=OPR_MEM;
     ret_.data_size=data_size;
     ret_.addr=cpu.esp;
     ret_.val=r;
