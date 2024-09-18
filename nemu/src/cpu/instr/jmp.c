@@ -18,3 +18,36 @@ make_instr_func(jmp_near)
 
         return 1 + data_size / 8;
 }
+make_instr_func(jmp_short){
+    OPERAND rel;
+    rel.type=OPR_IMM;
+    rel.data_size=8;
+    rel.sreg=SREG_CS;
+    rel.addr=eip+1;
+    operand_read(&rel);
+    int8_t offset=rel.val;
+    print_asm_1("jmp","",2,&rel);
+    cpu.eip+=offset;
+    return 2;
+}
+make_instr_func(jmp_far_imm){
+    OPERAND seg,offset;
+    offset.type=OPR_IMM;
+    offset.data_size=32;
+    offset.sreg=SREG_CS;
+    offset.addr=eip+1;
+    operand_read(&offset);
+    
+    seg.type=OPR_IMM;
+    seg.addr=eip+5;
+    seg.data_size=16;
+    seg.sreg=SREG_CS;
+    operand_read(&seg);
+    cpu.segReg[SREG_CS].val=seg.val;
+    load_sreg(SREG_CS);
+    cpu.eip=offset.val;
+    
+    print_asm_2("jmp","",7,&offset,&seg);
+    
+    return 7;
+}
