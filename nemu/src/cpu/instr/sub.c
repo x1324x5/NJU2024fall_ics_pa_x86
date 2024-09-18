@@ -15,3 +15,6 @@ make_instr_impl_2op(sub,rm,r,b);
 make_instr_impl_2op(sub,rm,r,v);
 make_instr_impl_2op(sub,i,a,b);
 make_instr_impl_2op(sub,i,a,v);
+make_instr_impl_2op(sub,i,rm,bv);
+make_instr_impl_2op(sub,i,rm,b);
+make_instr_impl_2op(sub,i,rm,v);
