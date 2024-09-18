@@ -49,7 +49,7 @@ make_instr_func(jmp_far_imm){
     return 7;
 }
 make_instr_func(jmp_near_indirect){
-    OPREAND rm;
+    OPERAND rm;
     int len=modrm_rm(eip+1,&rm);
     operand_read(&rm);
     cpu.eip=rm.val;
