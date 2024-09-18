@@ -36,7 +36,7 @@ void print_asm_3(char *instr, char *suffix, uint8_t len, OPERAND *opr_1, OPERAND
 		if (concat(condition_, cc))                             \
 			instr_execute_1op_cc_pass();                        \
 		else                                                    \
-			printf("%s\n",cc),instr_execute_1op_cc_fail();                        \
+			instr_execute_1op_cc_fail();                        \
 		return len;                                             \
 	}
 
