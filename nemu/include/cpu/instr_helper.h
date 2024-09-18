@@ -170,7 +170,7 @@ static inline bool inv_cc();
 	(cpu.eflags.ZF==1)
 
 #define condition_a \
-	(cpu.eflags.CF==0 &&cpu.eflags.ZF==0)
+	inv_cc()
 
 #define condition_ae \
 	(cpu.eflags.CF==0)
