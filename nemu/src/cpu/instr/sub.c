@@ -11,7 +11,7 @@ static void instr_execute_2op()
 }
 make_instr_impl_2op(sub,r,rm,b);
 make_instr_impl_2op(sub,r,rm,v);
-make_instr_impl_2op(sub,rm,r2,b);
-make_instr_impl_2op(sub,rm,r2,v);
+make_instr_impl_2op(sub,rm,r,b);
+make_instr_impl_2op(sub,rm,r,v);
 make_instr_impl_2op(sub,i,a,b);
 make_instr_impl_2op(sub,i,a,v);
