@@ -3,5 +3,21 @@
 Put the implementations of `call' instructions here.
 */
 make_instr_func(call_near){
-    
+    OPERAND rel;
+    rel.type=OPR_IMM;
+    rel.data_size=data_size;
+    rel.sreg=SREG_CS;
+    rel.addr=eip+1;
+    operand_read(&rel);
+    uint32_t r=eip+1+data_size/8;
+    cpu.esp-=data_size/8;
+    OPERAND ret_;
+    ret_.type=OPR_IMM;
+    ret_.data_size=data_size;
+    ret_.addr=cpu.esp;
+    ret_.val=r;
+    operand_write(&ret_);
+    cpu.eip+=sign_ext(rel.val,data_size);
+    print_asm_1("call", "",1+data_size/8,&rel);
+    return 1+data_size/8;
 }
