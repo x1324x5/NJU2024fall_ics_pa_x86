@@ -206,10 +206,10 @@ static inline bool inv_cc();
 	cpu.eflags.SF==0
 
 #define condition_g \
-	cpu.eflags.ZF==0 && cpu.eflags.SF==cpu.eflags.OF
+	inv_cc()
 
 #define condition_ge \
-	inv_cc()
+	cpu.eflags.SF==cpu.eflags.OF
 
 #define condition_l \
 	cpu.eflags.SF!=cpu.eflags.OF
