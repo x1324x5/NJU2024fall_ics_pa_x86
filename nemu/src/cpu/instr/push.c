@@ -58,6 +58,9 @@ make_instr_func(push_rm_v){
     
     return len;
 }
+make_instr_func(push_i_b){
+    return 1;
+}
 make_instr_func(pusha){
     int datasize=cpu.eflags.DF?16:32;
     int len=1;
