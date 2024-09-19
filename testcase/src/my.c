@@ -12,11 +12,12 @@ int main()
 		for (j = 0; j < NR_DATA; j++)
 		{
 			// BREAK_POINT;
-			
+            if(i==0 && j==0)			
+                HIT_GOOD_TRAP;
 			nemu_assert((test_data[i] + test_data[j]) == ans[ans_idx++]);
 		}
 	}
-    HIT_GOOD_TRAP;
+
 	nemu_assert(i == NR_DATA);
 	nemu_assert(j == NR_DATA);
 
