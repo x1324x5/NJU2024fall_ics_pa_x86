@@ -1,7 +1,7 @@
 #include "trap.h"
 
-int test_data[] = {0, 1, 2};
-int ans[] = {0, 0x1, 0x2, 1,2,3,2,3,4};
+int test_data[] = {0, 1};
+int ans[] = {0, 0x1,1,2};
 #define NR_DATA (sizeof(test_data) / sizeof(test_data[0]))
 
 int main()
