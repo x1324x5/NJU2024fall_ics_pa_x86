@@ -6,16 +6,18 @@ make_instr_func(pop_r_v){
     OPERAND re,sta;
     int len=1;
     
-    len+=modrm_r_rm(eip+1,&re,NULL);
+    re.type=OPR_REG;
+    re.data_size=data_size;
+    len+=modrm_r_rm(eip+1,&re,&sta);
+    
     sta.type=OPR_MEM;
     sta.addr=cpu.esp;
-    sta.data_size=re.data_size;
+    sta.data_size=data_size;
     sta.sreg=SREG_SS;
-    
     operand_read(&sta);
     re.val=sta.val;
     operand_write(&re);
-    cpu.esp+=re.data_size/8;
+    cpu.esp+=data_size/8;
     return len;
 }
 make_instr_func(popa){
