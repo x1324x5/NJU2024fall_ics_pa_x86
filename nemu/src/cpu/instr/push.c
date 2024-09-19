@@ -4,12 +4,13 @@ Put the implementations of `push' instructions here.
 */
 
 make_instr_func(push_r_v){
-    printf("--------------------------------------------------------------------\n");
+    // printf("--------------------------------------------------------------------\n");
     OPERAND re,sta;
+    printf("data_size:%d\n",data_size);
     int len=1;
     re.type=OPR_REG;
     re.addr=opcode&0x7;
-    re.data_size=data_size;
+    re.data_size=16;
     operand_read(&re);
     cpu.esp-=data_size/8;
     sta.type=OPR_MEM;
@@ -18,7 +19,7 @@ make_instr_func(push_r_v){
     sta.sreg=SREG_SS;
     sta.val=re.val;
     operand_write(&sta);
-    printf(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\n");
+    // printf(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\n");
     return len;
 }
 make_instr_func(push_i_v){
