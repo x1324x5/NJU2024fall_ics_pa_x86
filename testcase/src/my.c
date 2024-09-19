@@ -14,8 +14,6 @@ int main()
 			// BREAK_POINT;
             
 			nemu_assert((test_data[i] + test_data[j]) == ans[ans_idx++]);
-			if(i==1 && j==1)			
-                HIT_GOOD_TRAP;
 		}
 	}
 
