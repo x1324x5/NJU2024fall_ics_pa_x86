@@ -23,12 +23,12 @@ make_instr_func(ret_near_imm16){
 }
 make_instr_func(ret_near){
     OPERAND re;
-    re.type=OPR_IMM;
+    re.type=OPR_MEM;
     re.addr=cpu.esp;
     re.sreg=SREG_SS;
-    re.data_size=data_size;
+    re.data_size=32;
     operand_read(&re);
     cpu.eip=re.val;
-    cpu.esp+=data_size/8;
+    cpu.esp+=4;
     return 0;
 }
