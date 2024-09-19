@@ -2,19 +2,62 @@
 /*
 Put the implementations of `push' instructions here.
 */
-static void instr_execute_1op(){
-    operand_read(&opr_src);
-    cpu.esp-=opr_src.data_size/8;
-    OPERAND tmp_p;
-    tmp_p.type=OPR_MEM;
-    tmp_p.data_size=opr_src.data_size;
-    tmp_p.addr=cpu.esp;
-    tmp_p.sreg=SREG_SS;
-    tmp_p.val=opr_src.val;
-    operand_write(&tmp_p);
+
+make_instr_func(push_r_v){
+    OPERAND re,sta;
+    int len=1;
+    re.type=OPR_REG;
+    re.addr=opcode&0x7;
+    re.data_size=data_size;
+    operand_read(&re);
+    cpu.esp-=data_size/8;
+    sta.type=OPR_MEM;
+    sta.addr=cpu.esp;
+    sta.data_size=data_size;
+    sta.sreg=SREG_SS;
+    sta.val=re.val;
+    operand_write(&sta);
+    return len;
 }
-make_instr_impl_1op(push,r,v);
-make_instr_impl_1op(push,rm,v);
+make_instr_func(push_i_v){
+    OPERAND imm,sta;
+    int len=1;
+    imm.type=OPR_IMM;
+    imm.addr=eip+1;
+    imm.data_size=data_size;
+    operand_read(&imm);
+    
+    cpu.esp-=data_size/8;
+    
+    sta.type=OPR_MEM;
+    sta.addr=cpu.esp;
+    sta.data_size=data_size;
+    sta.sreg=SREG_SS;
+    sta.val=imm.val;
+    
+    operand_write(&sta);
+    
+    
+    return len+data_size/8;
+}
+make_instr_func(push_rm_v){
+    OPERAND rm,sta;
+    int len=1;
+    len+=modrm_rm(eip+1,&rm);
+    rm.data_size=data_size;
+    operand_read(&rm);
+    
+    cpu.esp-=data_size/8;
+    
+    sta.type=OPR_MEM;
+    sta.addr=cpu.esp;
+    sta.data_size=data_size;
+    sta.sreg=SREG_SS;
+    sta.val=rm.val;
+    operand_write(&sta);
+    
+    return len;
+}
 make_instr_func(pusha){
     int datasize=cpu.eflags.DF?16:32;
     int len=1;
@@ -24,7 +67,7 @@ make_instr_func(pusha){
         cpu.esp-=datasize/8;
         OPERAND pu;
         pu.type=OPR_MEM;
-        pu.data_size=data_size;
+        pu.data_size=datasize;
         pu.addr=cpu.esp;
         pu.sreg=SREG_SS;
         pu.val=regs[i];
