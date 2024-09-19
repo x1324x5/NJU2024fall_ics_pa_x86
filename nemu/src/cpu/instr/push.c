@@ -10,7 +10,8 @@ make_instr_func(push_r_v){
     int len=1;
     re.type=OPR_REG;
     re.addr=opcode&0x7;
-    re.data_size=8;
+    re.data_size=32;
+    re.sreg=SREG_SS;
     operand_read(&re);
     cpu.esp-=data_size/8;
     sta.type=OPR_MEM;
