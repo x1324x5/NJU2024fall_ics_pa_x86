@@ -24,14 +24,12 @@ void print_asm_0(char *instr, char *suffix, uint8_t len)
 }
 void print_asm_1(char *instr, char *suffix, uint8_t len, OPERAND *opr_1)
 {
-    printf("------------------------------\n");
 	if (verbose)
 	{
 	    printf("len:%d\n",len);
 		if (len > MAX_INSTR_BYTES)
 			len = MAX_INSTR_BYTES;
 		parse_operand_address(opr_1, addr_str_1);
-		printf("------------------------------------------------------------------------\n");
 		printf("%08x:   ", cpu.eip);
 		int i;
 		for (i = 0; i < len; i++)
