@@ -6,11 +6,11 @@ Put the implementations of `push' instructions here.
 make_instr_func(push_r_v){
     // printf("--------------------------------------------------------------------\n");
     OPERAND re,sta;
-    printf("data_size:%d\n",data_size);
+    // printf("data_size:%d\n",data_size);
     int len=1;
     re.type=OPR_REG;
     re.addr=opcode&0x7;
-    re.data_size=16;
+    re.data_size=8;
     operand_read(&re);
     cpu.esp-=data_size/8;
     sta.type=OPR_MEM;
