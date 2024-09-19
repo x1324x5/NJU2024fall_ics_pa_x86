@@ -18,6 +18,7 @@ make_instr_func(push_r_v){
     sta.sreg=SREG_SS;
     sta.val=re.val;
     operand_write(&sta);
+    printf(",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\n");
     return len;
 }
 make_instr_func(push_i_v){
