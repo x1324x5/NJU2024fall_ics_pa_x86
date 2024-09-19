@@ -15,7 +15,7 @@ int main()
 			nemu_assert((test_data[i] + test_data[j]) == ans[ans_idx++]);
 		}
 	}
-
+    HIT_GOOD_TRAP;
 	nemu_assert(i == NR_DATA);
 	nemu_assert(j == NR_DATA);
 
