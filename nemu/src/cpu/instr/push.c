@@ -4,6 +4,7 @@ Put the implementations of `push' instructions here.
 */
 
 make_instr_func(push_r_v){
+    printf("--------------------------------------------------------------------\n");
     OPERAND re,sta;
     int len=1;
     re.type=OPR_REG;
