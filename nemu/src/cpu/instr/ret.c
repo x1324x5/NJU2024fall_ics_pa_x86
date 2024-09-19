@@ -23,7 +23,7 @@ make_instr_func(ret_near_imm16){
 }
 make_instr_func(ret_near){
     OPERAND re;
-    re.type=OPR_MEM;
+    re.type=OPR_IMM;
     re.addr=cpu.esp;
     re.sreg=SREG_SS;
     re.data_size=data_size;
