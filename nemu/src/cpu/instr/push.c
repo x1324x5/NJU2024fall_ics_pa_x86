@@ -59,7 +59,24 @@ make_instr_func(push_rm_v){
     return len;
 }
 make_instr_func(push_i_b){
-    return 1;
+    OPERAND imm,sta;
+    
+    int len=1;
+    imm.type=OPR_IMM;
+    imm.addr=eip+1;
+    imm.data_size=8;
+    operand_read(&imm);
+    uint32_t ans=sign_ext(imm.val,data_size);
+    cpu.esp-=data_size/8;
+    
+    sta.type=OPR_MEM;
+    sta.addr=cpu.esp;
+    sta.data_size=data_size;
+    sta.sreg=SREG_SS;
+    sta.val=ans;
+    operand_write(&sta);
+    return len+1;
+    
 }
 make_instr_func(pusha){
     int datasize=cpu.eflags.DF?16:32;
