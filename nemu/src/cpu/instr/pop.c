@@ -6,6 +6,7 @@ static void instr_execute_1op(){
     OPERAND pop_opr;
     operand_read(&opr_dest);
     pop_opr.type=OPR_MEM;
+    pop_opr.addr=cpu.esp;
     pop_opr.data_size=opr_dest.data_size;
     pop_opr.sreg=SREG_SS;
     operand_read(&pop_opr);
