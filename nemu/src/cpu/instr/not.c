@@ -1,4 +1,4 @@
-#include "cpusign_ext(/instr.h,opr_src.dat_size)"
+#include "cpu/instr.h"
 /*
 Put the implementations of `not' instructions here.
 */
