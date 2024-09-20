@@ -9,7 +9,9 @@ make_instr_func(call_near){
     rel.sreg=SREG_CS;
     rel.addr=eip+1;
     operand_read(&rel);
+    
     uint32_t r=eip+1+data_size/8;
+    
     cpu.esp-=4;
     OPERAND ret_;
     ret_.type=OPR_MEM;
@@ -17,9 +19,10 @@ make_instr_func(call_near){
     ret_.addr=cpu.esp;
     ret_.val=r;
     operand_write(&ret_);
-    cpu.eip+=sign_ext(rel.val,data_size);
+    
+    cpu.eip+=sign_ext(rel.val,data_size)+1+data_size/8;
     print_asm_1("call", "",1+rel.data_size/8,&rel);
-    return 1+rel.data_size/8;
+    return 0;
 }
 make_instr_func(call_near_indirect){
     OPERAND rm;
