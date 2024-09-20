@@ -11,11 +11,10 @@ static void instr_execute_1op(){
         opr_src.val |= 0xFFFFFF00; // 扩展为 32 位
     }
 
-    cpu.esp -= opr_src.data_size / 8;
+    cpu.esp -= data_size / 8;
 
-    OPERAND opr_dest;
     opr_dest.type = OPR_MEM;
-    opr_dest.data_size = opr_src.data_size; 
+    opr_dest.data_size = data_size; 
     opr_dest.addr = cpu.esp;
     opr_dest.sreg = SREG_SS;
     opr_dest.val = opr_src.val;
