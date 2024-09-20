@@ -2,7 +2,7 @@
 
 #define N 2
 
-int a[N] = {2,1};
+int a[N] = {1,0};
 
 int partition(int *a, int p, int q)
 {
