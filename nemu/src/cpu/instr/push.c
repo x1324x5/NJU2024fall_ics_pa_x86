@@ -4,12 +4,24 @@ Put the implementations of `push' instructions here.
 */
 
 static void instr_execute_1op(){
+
     operand_read(&opr_src);
-    if(opr_src.data_size==8 && (opr_src.val&0x80))
-        opr_src.val|=0xffffff00;
-    cpu.esp-=data_size/8;
-    vaddr_write(cpu.esp,SREG_SS,opr_src.data_size/8,opr_src.val);
+
+    if (opr_src.data_size == 8 && (opr_src.val & 0x80)) {
+        opr_src.val |= 0xFFFFFF00; // 扩展为 32 位
+    }
+
+    cpu.esp -= opr_src.data_size / 8;
+
+    OPERAND opr_dest;
+    opr_dest.type = OPR_MEM;
+    opr_dest.data_size = opr_src.data_size; 
+    opr_dest.addr = cpu.esp;
+    opr_dest.sreg = SREG_SS;
+    opr_dest.val = opr_src.val;
+    operand_write(&opr_dest);
 }
+
 make_instr_impl_1op(push,r,v)
 make_instr_impl_1op(push,rm,v)
 make_instr_impl_1op(push,i,v)
