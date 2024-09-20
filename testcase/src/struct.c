@@ -1,8 +1,8 @@
 #include "trap.h"
 
-#define N 100
+#define N 3
 
-struct dummy
+struct dummys
 {
 	int pad1[N];
 	char pad2[N];
