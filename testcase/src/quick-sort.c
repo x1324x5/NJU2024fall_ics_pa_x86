@@ -1,8 +1,8 @@
 #include "trap.h"
 
-#define N 3
+#define N 2
 
-int a[N] = {81, 37, 64};
+int a[N] = {2,1};
 
 int partition(int *a, int p, int q)
 {
