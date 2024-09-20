@@ -1,5 +1,5 @@
 #include "trap.h"
-
+#include<stdio.h>
 typedef unsigned char uint8_t;
 typedef char bool;
 
