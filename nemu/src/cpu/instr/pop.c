@@ -4,13 +4,14 @@ Put the implementations of `pop' instructions here.
 */
 static void instr_execute_1op(){
     OPERAND tmp;
+    tmp.type=OPR_MEM;
     tmp.data_size=data_size;
     tmp.addr=cpu.esp;
     cpu.esp+=data_size/8;
     operand_read(&tmp);
     
     opr_src.val=tmp.val;
-    
+    opr_src.type=OPR_MEM;
     operand_write(&opr_src);
 }
 make_instr_impl_1op(pop,r,v)
