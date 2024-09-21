@@ -9,16 +9,17 @@ make_instr_func(pop_r_v){
     
     
     mem.type = OPR_REG;
-    mem.addr = 0x4;
+    mem.addr = opcode & 0x7;
     mem.data_size = data_size;
-
     
-    operand_read(&mem);
-    opr_src.val=mem.val;
-    opr_src.type=OPR_REG;
-    opr_src.addr=opcode & 0x7;
+    opr_src.type=OPR_MEM;
+    opr_src.addr=cpu.esp;
+    opr_src.sreg=SREG_SS;
     opr_src.data_size=data_size;
-    operand_write(&opr_src);
+    
+    operand_read(&opr_src);
+    mem.val=opr_src.val;
+    operand_write(&mem);
     
     cpu.esp += data_size / 8;
 
