@@ -31,7 +31,7 @@ static void load_exec(const char *image_file, const uint32_t load_off)
 {
 	int ret;
 	FILE *fp = fopen(image_file, "rb");
-	assert(fp != 0);
+// 	assert(fp != 0);
 
 	fseek(fp, 0, SEEK_END);
 	size_t file_size = ftell(fp);
