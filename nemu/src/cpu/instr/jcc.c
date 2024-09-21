@@ -2,7 +2,7 @@
 
 static void instr_execute_1op_cc_pass()
 {
-    opr_src.data_size=data_size;
+    printf("size: %d\n",opr_src.data_size);
 	operand_read(&opr_src);
 	cpu.eip += sign_ext(opr_src.val, opr_src.data_size);
 }
