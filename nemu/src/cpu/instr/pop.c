@@ -2,18 +2,19 @@
 /*
 Put the implementations of `pop' instructions here.
 */
+
 static void instr_execute_1op(){
-    opr_src.type=OPR_MEM;
     opr_src.addr=cpu.esp;
-    opr_src.data_size=data_size;
     operand_read(&opr_src);
-    opr_dest.val=opr_src.val;
+
+    cpu.esp += data_size / 8;
+
+    opr_dest.type = OPR_MEM;
+    opr_dest.val = opr_src.val;
     operand_write(&opr_dest);
-    cpu.esp+=data_size/8;
 }
 make_instr_impl_1op(pop,r,v)
 make_instr_impl_1op(pop,rm,v)
-
 make_instr_func(popa){
     OPERAND po;
     int len=1,size=data_size/8;
