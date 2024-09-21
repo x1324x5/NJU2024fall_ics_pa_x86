@@ -10,11 +10,13 @@ make_instr_func(pop_r_v){
     
     reg.type = OPR_REG;
     reg.addr = opcode & 0x7; 
+    reg.data_size = data_size;
 
     
     mem.type = OPR_MEM;
     mem.addr = cpu.esp;
     mem.sreg = SREG_SS;
+    mem.data_size = data_size;
 
     
     operand_read(&mem);
