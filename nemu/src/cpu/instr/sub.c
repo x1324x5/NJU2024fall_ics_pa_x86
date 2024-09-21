@@ -6,7 +6,6 @@ static void instr_execute_2op()
 {
     operand_read(&opr_src);
     operand_read(&opr_dest);
-    OPR_SBL
     // printf("src:%u  dest:%u\n",opr_src.val,opr_dest.val);
     opr_dest.val=alu_sub(sign_ext(opr_src.val,opr_src.data_size),opr_dest.val,data_size);
     // printf("sub ans:%u\n",opr_dest.val);
