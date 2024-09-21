@@ -4,7 +4,7 @@ Put the implementations of `pop' instructions here.
 */
 make_instr_func(pop_r_v){
     int len=1;
-    print_asm_1("pop", opr_src.data_size == 8 ? "b" : (opr_src.data_size == 16 ? "w" : "l"), len, &opr_src);
+    
     OPERAND mem;
     
     
@@ -22,7 +22,7 @@ make_instr_func(pop_r_v){
     operand_write(&mem);
     
     cpu.esp += data_size / 8;
-
+    print_asm_1("pop", opr_src.data_size == 8 ? "b" : (opr_src.data_size == 16 ? "w" : "l"), len, &opr_src);
     return len;
 }
 
