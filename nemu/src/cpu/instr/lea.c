@@ -10,6 +10,4 @@ make_instr_func(lea)
     opr_dest.data_size=data_size;
     operand_write(&opr_dest);
     return len +1;
-}(&opr_dest);
-    return len +1;
 }
