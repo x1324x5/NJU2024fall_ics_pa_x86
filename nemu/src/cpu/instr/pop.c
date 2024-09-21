@@ -2,61 +2,21 @@
 /*
 Put the implementations of `pop' instructions here.
 */
-make_instr_func(pop_r_v){
-    int len=1;
-    print_asm_1("pop", opr_src.data_size == 8 ? "b" : (opr_src.data_size == 16 ? "w" : "l"), len, &opr_src);
-    OPERAND reg, mem;
-
+static void instr_execute_1op(){
     
-    reg.type = OPR_REG;
-    reg.addr = opcode & 0x7; 
-    reg.data_size = data_size;
-
+    opr_src.data_size=data_size;
+    opr_src.addr=cpu.esp;
+    cpu.esp+=data_size/8;
+    operand_read(&opr_src);
     
-    mem.type = OPR_MEM;
-    mem.addr = cpu.esp;
-    mem.sreg = SREG_SS;
-    mem.data_size = data_size;
-
     
-    operand_read(&mem);
-    reg.val = mem.val;
-
-    
-    operand_write(&reg);
-
-    
-    cpu.esp += data_size / 8;
-
-    return len;
+    opr_dest.type=OPR_MEM;
+    opr_dest.data_size=data_size;
+    opr_dest.addr=opcode&0x7;
+    opr_dest.val=opr_src.val;
+    operand_write(&opr_dest);
 }
-
-make_instr_func(pop_rm_v){
-    OPERAND rm, mem;
-    int len = 1;
-
-    
-    len += modrm_rm(eip + 1, &rm);
-    rm.data_size = data_size;
-
-    
-    mem.type = OPR_MEM;
-    mem.addr = cpu.esp;
-    mem.sreg = SREG_SS;
-    mem.data_size = data_size;
-
-    
-    operand_read(&mem);
-    rm.val = mem.val;
-
-    
-    operand_write(&rm);
-
-    cpu.esp += data_size / 8;
-
-    return len;
-}
-
+make_instr_impl_1op(pop,r,v)
 make_instr_func(popa){
     OPERAND po;
     int len=1,size=data_size/8;
