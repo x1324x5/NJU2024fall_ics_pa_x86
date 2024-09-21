@@ -1,6 +1,6 @@
 #include "trap.h"
 
-#define N 1
+#define N 1000
 
 struct dummy
 {
