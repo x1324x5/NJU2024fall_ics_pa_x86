@@ -2,30 +2,16 @@
 /*
 Put the implementations of `pop' instructions here.
 */
-make_instr_func(pop_r_v){
-    int len=1;
-    
-    OPERAND mem;
-    
-    
-    mem.type = OPR_REG;
-    mem.addr = opcode & 0x7;
-    mem.data_size = data_size;
-    
-    opr_src.type=OPR_MEM;
-    opr_src.addr=cpu.esp;
-    opr_src.sreg=SREG_SS;
-    opr_src.data_size=data_size;
-    
-    operand_read(&opr_src);
-    mem.val=opr_src.val;
-    operand_write(&mem);
-    
-    cpu.esp += data_size / 8;
-    print_asm_1("pop", opr_src.data_size == 8 ? "b" : (opr_src.data_size == 16 ? "w" : "l"), len, &opr_src);
-    return len;
+static void instr_execute_1op(){
+    opr_dest.type=OPR_MEM;
+    opr_dest.sreg=SREG_SS;
+    opr_dest.addr=cpu.esp;
+    operand_read(&opr_dest);
+    opr_src.val=opr_dest.val;
+    operand_write(&opr_src);
+    cpu.esp+=4;
 }
-
+make_instr_impl_1op(pop,r,v)
 make_instr_func(popa){
     OPERAND po;
     int len=1,size=data_size/8;
