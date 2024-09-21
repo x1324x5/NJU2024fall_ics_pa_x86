@@ -18,7 +18,7 @@ int main()
 	int i;
 	for (i = 0; i < N; i++)
 	{
-		d.pad1[i] = i + 46284;
+		d.pad1[i] = i + 129;
 		d.pad2[i] = i;
 	}
 
@@ -26,7 +26,7 @@ int main()
 
 	for (i = 0; i < N; i++)
 	{
-		nemu_assert(t.pad1[i] == i + 46284);
+		nemu_assert(t.pad1[i] == i + 129);
 		nemu_assert(t.pad2[i] == i);
 	}
 
