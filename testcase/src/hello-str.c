@@ -16,6 +16,8 @@ void *sbrk(int incr)
 
 int main()
 {
+    sprintf(buf, "%s", "H");
+	nemu_assert(strcmp(buf, "H") == 0);    
 // 	sprintf(buf, "%s", "Hello world!\n");
 // 	nemu_assert(strcmp(buf, "Hello world!\n") == 0);
 
