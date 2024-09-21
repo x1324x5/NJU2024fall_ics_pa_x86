@@ -1,6 +1,30 @@
 #ifndef __INSTR_GROUP_H__
 #define __INSTR_GROUP_H__
 
+#define OPR_SBL\
+	switch(opr_src.data_size){\
+		case 8:\
+			if(opr_src.val&0x80) opr_src.val|=0xffffff00;\
+			break;\
+		case 16:\
+			if(opr_src.val&0x8000) opr_src.val|=0xffff0000;\
+			break;\
+	}\
+	switch(opr_dest.data_size){\
+		case 8:\
+			if(opr_dest.val&0x80) opr_dest.val|=0xffffff00;\
+			break;\
+		case 16:\
+			if(opr_dest.val&0x8000) opr_dest.val|=0xffff0000;\
+			break;\
+	}\
+/*	if(opr_src.data_size!=opr_dest.data_size){\
+		if(opr_src.val&0x80){\
+			if(opr_dest.data_size==32) opr_src.val|=0xffffff00;\
+			else opr_src.val|=0xff00;\
+		}\
+	}\*/
+
 // entries for all instructions
 extern instr_func opcode_entry[];
 extern instr_func opcode_2_byte_entry[];
