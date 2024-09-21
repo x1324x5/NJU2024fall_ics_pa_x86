@@ -16,7 +16,7 @@ make_instr_func(pop_r_v){
     operand_read(&mem);
     opr_src.val=mem.val;
     opr_src.type=OPR_REG;
-    opr_addr=opcode & 0x7;
+    opr_src.addr=opcode & 0x7;
     opr_src.data_size=data_size;
     operand_write(&opr_src);
     
