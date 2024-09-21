@@ -16,6 +16,7 @@ make_instr_func(pop_r_v){
     
     operand_read(&mem);
     opr_src.val=mem.val;
+    opr_src.type=OPR_REG;
     operand_write(&opr_src);
     
     cpu.esp += data_size / 8;
