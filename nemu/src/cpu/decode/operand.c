@@ -11,7 +11,7 @@ void operand_read(OPERAND *opr)
 	case OPR_MEM:
 		//assert(opr->sreg == SREG_DS || opr->sreg == SREG_SS ...);
 		// thank Peiwen Yu from NJU CS'16 for fixing the data size issue
-		printf("opr->data_size: %u\n",opr->data_size);
+// 		printf("opr->data_size: %u\n",opr->data_size);
 		opr->val = vaddr_read(opr->addr, opr->sreg, opr->data_size / 8);
 		break;
 	case OPR_IMM:
