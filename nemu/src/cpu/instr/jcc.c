@@ -2,12 +2,14 @@
 
 static void instr_execute_1op_cc_pass()
 {
-    printf("size: %u\n",opr_src.data_size);
+    // printf("size: %d\n",opr_src.data_size);
 	operand_read(&opr_src);
 	cpu.eip += sign_ext(opr_src.val, opr_src.data_size);
 }
 
-static void instr_execute_1op_cc_fail() {/* Do nothing */}
+static void instr_execute_1op_cc_fail() {
+    printf("---------------fail--------------\n");
+    }
 
 #define jcc_helper(suffix) \
 	make_instr_impl_1op_cc(j, i, suffix, e) \
