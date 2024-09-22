@@ -58,6 +58,6 @@ make_instr_func(jmp_near_indirect){
    if(data_size==16)
         cpu.eip=rel.val & 0xFFFF;
    else
-        cpu.edp=rel.val;
+        cpu.eip=rel.val;
    return 0;
 }
