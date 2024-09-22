@@ -49,9 +49,15 @@ make_instr_func(jmp_far_imm){
     return 7;
 }
 make_instr_func(jmp_near_indirect){
-    OPERAND rm;
-    int len=modrm_rm(eip+1,&rm);
-    operand_read(&rm);
-    cpu.eip=rm.val;
-    return len+1;
+   int len=1;
+   OPERAND rel;
+   rel.data_size=data_size;
+   len+=modrm_rm(eip+1,&rel);
+   operand_read(&rel);
+   print_asm_1("jmp","",len,&rel);
+   if(data_size==16)
+        cpu.eip=rel.val & 0xFFFF;
+   else
+        cpu.edp=rel.val;
+   return 0;
 }
