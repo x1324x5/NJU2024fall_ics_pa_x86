@@ -38,7 +38,9 @@ uint32_t loader()
 		{
 
 			// remove this panic!!!
-			panic("Please implement the loader");
+// 			panic("Please implement the loader");
+            uint32_t x=mm_malloc(oh->p_vaddr,ph->p_memsz);
+            ide_read((void *)x,ph->p_offset,ph->p_filesz);
 
 /* TODO: copy the segment from the ELF file to its proper memory area */
 
