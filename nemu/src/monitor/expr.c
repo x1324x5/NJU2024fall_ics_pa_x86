@@ -321,6 +321,7 @@ uint32_t eval(int p,int q,bool *success){
                 return 0;
         }
     }
+    printf("%d %d succeed\n",p,q);
 }
 bool check(int i){
     return tokens[i].type=='(' || tokens[i].type==EQ || tokens[i].type==NEQ || tokens[i].type=='*' || tokens[i].type=='/' || tokens[i].type=='%' || tokens[i].type==SL || tokens[i].type==SR || tokens[i].type==LEQ || tokens[i].type== GEQ || tokens[i].type=='<' || tokens[i].type=='>' || tokens[i].type== AND || tokens[i].type== OR || tokens[i].type=='&' || tokens[i].type=='|' || tokens[i].type=='^';
@@ -332,7 +333,7 @@ uint32_t expr(char *e, bool *success)
 		*success = false;
 		return 0;
 	}
-	printf("success_fulling\n");
+
     
     for(int i = 0; i < nr_token; i ++) {
         if(tokens[i].type=='*' && (i==0 ||check(i))){
