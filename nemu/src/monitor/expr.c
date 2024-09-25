@@ -267,7 +267,7 @@ uint32_t eval(int p,int q,bool *success){
     }
     else{
         int op=domain_op(p,q);
-        printf("%d\n",op);
+
         if(op==-1){
             *success=false;
             return 0;
@@ -286,6 +286,7 @@ uint32_t eval(int p,int q,bool *success){
         }
         uint32_t val1=eval(p,op-1,success);
         uint32_t val2=eval(op+1,q,success);
+        printf("v1:%d v2:%d\n",val1,val2);
         switch(tokens[op].type){
             case '+': return val1+val2;
             case '-': return val1-val2;
