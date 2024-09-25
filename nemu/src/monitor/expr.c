@@ -243,6 +243,8 @@ int domain_op(int p,int q){
     return op;
 }
 uint32_t eval(int p,int q,bool *success){
+    printf("p:%d q:%d\n",p,q);
+    printf("------------------------------------------------\n");
     if (p>q ||success==false){
         return 0;
     }
