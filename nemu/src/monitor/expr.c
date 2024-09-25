@@ -343,5 +343,5 @@ uint32_t expr(char *e, bool *success)
             tokens[i].type=NEG;
         }
     }
-	return eval(0,nr_token-1,&success);
+	return eval(0,nr_token-1,success);
 }
