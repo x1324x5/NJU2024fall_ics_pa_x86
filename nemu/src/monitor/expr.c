@@ -9,7 +9,7 @@
  */
 #include <sys/types.h>
 #include <regex.h>
-uint32_t look_up_symtab(char *sym, bool *success);
+uint32_t look_up_symtab(char *sym, bool *success);fvadd
 enum
 {
 	NOTYPE = 256,
@@ -278,7 +278,7 @@ uint32_t eval(int p,int q,bool *success){
             return -eval(op+1,q,success);
         }
         else if(tokens[op].type==DEREF){
-            return vaddr_read(eval(op+1,q,success),0x0,4);
+            return vaddr_read(eval(op+1,q,success)-0x100000,0x0,4);
         }
         else if(tokens[op].type=='!'){
             return !eval(op+1,q,success);
