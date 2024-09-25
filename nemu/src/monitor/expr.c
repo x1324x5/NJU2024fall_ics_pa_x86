@@ -227,14 +227,15 @@ int domain_op(int p,int q){
     int op=-1;
     int lev=0;
     for(int i=q;i>=p;i--){
-        if(tokens[i].type=='('){
+        if(tokens[i].type==')'){
             lev++;
         }
-        else if (tokens[i].type==')'){
+        else if (tokens[i].type=='('){
             lev--;
         }
         else if(lev==0){
             if(priority(i)<min_pri){
+                printf("i:%d pri:%d min_pri:%d\n",i,priority(i),min_pri);
                 min_pri=priority(i);
                 op=i;
             }
