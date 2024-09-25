@@ -267,6 +267,7 @@ uint32_t eval(int p,int q,bool *success){
     }
     else{
         int op=domain_op(p,q);
+        printf("%d\n",op);
         if(op==-1){
             *success=false;
             return 0;
