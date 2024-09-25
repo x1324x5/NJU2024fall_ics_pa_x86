@@ -25,7 +25,8 @@ enum
     DEREF,
     NEQ,
     AND,
-    OR
+    OR,
+    NEG,
 	/* TODO: Add more token types */
 
 };
@@ -104,6 +105,22 @@ typedef struct token
 Token tokens[32];
 int nr_token;
 
+uint32_t symbol(char *sym,bool *success);
+bool check_parentheses(int p,int q){
+    if(tokens[p].type!='(' || tokens[q].type!=')')
+        return false;
+    int brs=1;
+    for(int i=p+1;i<=q;++i){
+        if(tokens[i].type=='(')
+            brs++;
+        else if(tokens[i].type==')')
+            brs--;
+        if(i!=q && brs==0){
+            return false;
+        }
+    }
+    return brs==0;
+}
 static bool make_token(char *e)
 {
 	int position = 0;
@@ -176,7 +193,153 @@ static bool make_token(char *e)
 
 	return true;
 }
-
+int priority(int type){
+    switch(type){
+        case OR: return 1;
+        case AND: return 2;
+        case '|': return 3:
+        case '^': return 4;
+        case '&': return 5;
+        case EQ:
+        case NEQ: return 6;
+        case '<':
+        case '>':
+        case LEQ:
+        case GEQ: return 7;
+        case SL:
+        case SR: return 8;
+        case '+':
+        case '-': return 9;
+        case '*':
+        case '/':
+        case '%': return 10;
+        case DEREF:
+        case '!':
+        case '~':
+        case NEG: return 11;
+        default: return 12;
+    }
+}
+int domain_op(int p,int q){
+    int min_pri=13;
+    int op=-1;
+    int lev=0;
+    for(int i=q;i>=p;i--){
+        if(tokens[i].type=='('){
+            lev++;
+        }
+        else if (tokens[i].type==')'){
+            lev--;
+        }
+        else if(lev==0){
+            if(priority(i)<min_pri){
+                min_pri=priority(i);
+                op=i;
+            }
+        }
+    }
+    return op;
+}
+uint32_t eval(int p,int q,bool *success){
+    if (p>q ||success==false){
+        return 0;
+    }
+    else if (p==q){
+        uint32_t ans=0;
+        if(tokens[p].type==HEX){
+            sscanf(tokens[p].str,"%x",&ans);
+            return ans;
+        }
+        else if (tokens[p].type==NUM){
+            sscanf(tokens[p].str,"%d",&ans);
+            return ans;
+        }
+        else if (tokens[p].type==REG){
+            if(tokens[p].str[2]=='a')
+                return cpu.eax;
+            else if(tokens[p].str[2]=='b' && tokens[p].str[3]=='x')
+                return cpu.ebx;
+            else if(tokens[p].str[2]=='c')
+                return cpu.ecx;
+            else if(tokens[p].str[2]=='d' && tokens[p].str[3]=='x')
+                return cpu.edx;
+            else if(tokens[p].str[2]=='s' && tokens[p].str[3]=='i')
+                return cpu.esi;
+            else if(tokens[p].str[2]=='d' && tokens[p].str[3]=='i')
+                return cpu.edi;
+            else if(tokens[p].str[2]=='s' && tokens[p].str[3]=='p')
+                return cpu.esp;
+            else if(tokens[p].str[2]=='b' && tokens[p].str[3]=='p')
+                return cpu.ebp;
+            else
+                return cpu.eip;
+        }
+        else
+            return symbol(tokens[p].str,success);
+    }
+    else if(check_parentheses(p,q)){
+        return eval(p+1,q-1,success);
+    }
+    else{
+        int op=domain_op(p,q);
+        if(op==-1){
+            *success=false;
+            return 0;
+        }
+        if(tokens[op].type==NEG){
+            return -eval(op+1,q,success);
+        }
+        else if(tokens[op].type==DEREF){
+            return vaddr_read(eval(op+1,q,success),0x0,4);
+        }
+        else if(tokens[op].type=='!'){
+            return !eval(op+1,q,success);
+        }
+        else if(tokens[op].type=='~'){
+            return ~eval(op+1,q,success);
+        }
+        uint32_t val1=eval(p,op-1,success);
+        uint32_t val2=eval(op+1,q,success);
+        switch(tokens[op].type){
+            case '+': return val1+val2;
+            case '-': return val1-val2;
+            case '*': return val1*val2;
+            case '/':
+                if(val2==0){
+                    *success=false;
+                    return 0;
+                }
+                return val1/val2;
+            case '%':
+                if(val2==0){
+                    *success=false;
+                    return 0;
+                }
+                return val1%val2;
+            case EQ: return val1==val2;
+            case NEQ: return val1!=val2;
+            case AND: return val1&&val2;
+            case OR: return val1||val2;
+            case '<': return val1<val2;
+            case '>': return val1>val2;
+            case LEQ: return val1<=val2;
+            case GEQ: return val1>=val2;
+            case SL: return val1<<val2;
+            case SR: return val1>>val2;
+            case '&': return val1 &val2;
+            case '|':return val1|val2;
+            case '^': return val1^val2;
+            case NEG:
+            case DEREF:
+            default:
+                *success=false;
+                return 0;
+        }
+    }
+}
+bool check(int i){
+    return tokens[i].type=='(' || tokens[i].type==EQ || tokens[i].type==NEQ || tokens[i].type=='*' || tokens[i].type=='/' || tokens[i].type=='%' || tokens[i].type==SL || tokens[i].type==SR || tokens[i].type==LEQ || tokens[i].type== GEQ || tokens[i].type=='<' || tokens[i].type=='>' || tokens[i].type== AND || tokens[i].type== OR || tokens[i].type=='&' || tokens[i].type=='|' || tokens[i].type=='^';
+}
 uint32_t expr(char *e, bool *success)
 {
 	if (!make_token(e))
@@ -186,28 +349,13 @@ uint32_t expr(char *e, bool *success)
 	}
     
     for(int i = 0; i < nr_token; i ++) {
-    if(tokens[i].type == '*') {
-        if(i==0 || tokens[i-1].type=='+'||
-        tokens[i - 1].type == '-' ||
-                tokens[i - 1].type == '*' ||
-                tokens[i - 1].type == '/' ||
-                tokens[i - 1].type == '(' ||
-                tokens[i - 1].type == AND ||
-                tokens[i - 1].type == OR ||
-                tokens[i - 1].type == EQ ||
-                tokens[i - 1].type == NEQ ||
-                tokens[i - 1].type == '<' ||
-                tokens[i - 1].type == '>' ||
-                tokens[i - 1].type == LEQ ||
-                tokens[i - 1].type == GEQ){
-                    tokens[i].type = DEREF;
-                }
+        if(tokens[i].type=='*' && (i==0 ||check(i))){
+            tokens[i].type=DEREF;
+        }
+        if (tokens[i].type=='-' &&(i==0 ||check(i))){
+            tokens[i].type=NEG;
         }
     }
     
-	printf("\nPlease implement expr at expr.c\n");
-	fflush(stdout);
-	assert(0);
-
-	return 0;
+	return eval(0,nr_token-1,success);
 }
