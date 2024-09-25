@@ -255,7 +255,7 @@ uint32_t eval(int p,int q,bool *success){
             return ans;
         }
         else if (tokens[p].type==REG){
-            return get_reg_val(tokens[p].str+1.success);
+            return get_reg_val(tokens[p].str+1,success);
         }
         else
             return symbol(tokens[p].str,success);
