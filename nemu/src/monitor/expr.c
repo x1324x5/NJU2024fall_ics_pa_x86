@@ -105,7 +105,9 @@ typedef struct token
 Token tokens[32];
 int nr_token;
 
-uint32_t symbol(char *sym,bool *success);
+uint32_t symbol(char *sym,bool *success){
+    return 0;
+}
 bool check_parentheses(int p,int q){
     if(tokens[p].type!='(' || tokens[q].type!=')')
         return false;
