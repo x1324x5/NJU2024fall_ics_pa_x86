@@ -236,7 +236,7 @@ int domain_op(int p,int q){
         else if(lev==0){
             if(priority(tokens[i].type)<min_pri){
                 // printf("i:%d pri:%d min_pri:%d\n",i,priority(i),min_pri);
-                min_pri=priority(i);
+                min_pri=priority(tokens[i].type);
                 op=i;
             }
         }
