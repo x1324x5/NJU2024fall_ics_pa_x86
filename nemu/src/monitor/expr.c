@@ -261,7 +261,7 @@ uint32_t eval(int p,int q,bool *success){
             return ans;
         }
         else if (tokens[p].type==REG){
-            return 0;
+            return get_reg_val(tokens[p].str+1,success);
         }
         else
             return symbol(tokens[p].str,success);
@@ -271,7 +271,7 @@ uint32_t eval(int p,int q,bool *success){
     }
     else{
         int op=domain_op(p,q);
-        printf("op:%d\n",op);
+        // printf("op:%d\n",op);
         if(op==-1){
             *success=false;
             return 0;
