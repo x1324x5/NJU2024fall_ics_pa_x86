@@ -16,8 +16,16 @@ enum
 	EQ,
 	NUM,
 	REG,
-	SYMB
-
+	SYMB,
+    HEX,
+    SL,
+    SR,
+    LEQ,
+    GEQ,
+    DEREF,
+    NEQ,
+    AND,
+    OR
 	/* TODO: Add more token types */
 
 };
@@ -34,6 +42,33 @@ static struct rule
 
 	{" +", NOTYPE}, // white space
 	{"\\+", '+'},
+	{"\\-",'-'},
+	{"==",EQ},
+	{"!=",NEQ},
+	{"0[xX][0-9a-fA-F]+",HEX},
+	{"[0-9]+",NUM},
+	{"\\$e[a,b,c,d]x",REG},
+	{"\\$e[s,b]p",REG},
+	{"\\$e[d,s]i",REG},
+	{"[a-zA-Z]+[a-zA-Z0-9_]*",SYMB},
+	{"\\*",'*'},
+	{"/",'/'},
+	{"%",'%'},
+	{"\\(",'('},
+	{"\\)",')'},
+	{"<<",SL},
+	{">>",SR},
+	{"<=",LEQ},
+	{">=",GEQ},
+	{"<",'<'},
+	{">",'>'},
+	{"&&",AND},
+    {"\\|\\|",OR},
+    {"&",'&'},
+    {"\\|",'|'},
+    {"\\^",'^'},
+	{"!",'!'},
+	{"~",'~'}
 };
 
 #define NR_REGEX (sizeof(rules) / sizeof(rules[0]))
@@ -96,6 +131,33 @@ static bool make_token(char *e)
 
 				switch (rules[i].token_type)
 				{
+				case NOTYPE:
+				    break;
+				case NUM:
+    				tokens[nr_token].type=NUM;
+    				strncpy(tokens[nr_token].str,substr_start,substr_len);
+    				tokens[nr_token].str[substr_len]='\0';
+    				nr_token++;
+    				break;
+				
+				case HEX:
+				    tokens[nr_token].type=HEX;
+    				strncpy(tokens[nr_token].str,substr_start,substr_len);
+    				tokens[nr_token].str[substr_len]='\0';
+    				nr_token++;
+    				break;
+    			case REG:
+    			    tokens[nr_token].type=REG;
+    				strncpy(tokens[nr_token].str,substr_start,substr_len);
+    				tokens[nr_token].str[substr_len]='\0';
+    				nr_token++;
+    				break;
+    			case SYMB:
+    			    tokens[nr_token].type=SYMB;
+    				strncpy(tokens[nr_token].str,substr_start,substr_len);
+    				tokens[nr_token].str[substr_len]='\0';
+    				nr_token++;
+    				break;
 				default:
 					tokens[nr_token].type = rules[i].token_type;
 					nr_token++;
@@ -114,7 +176,7 @@ static bool make_token(char *e)
 
 	return true;
 }
-
+uint32_t eval()
 uint32_t expr(char *e, bool *success)
 {
 	if (!make_token(e))
@@ -122,7 +184,27 @@ uint32_t expr(char *e, bool *success)
 		*success = false;
 		return 0;
 	}
-
+    
+    for(i = 0; i < nr_token; i ++) {
+    if(tokens[i].type == '*') {
+        if(i==0 || tokens[i-1].type=='+'||
+        tokens[i - 1].type == '-' ||
+                tokens[i - 1].type == '*' ||
+                tokens[i - 1].type == '/' ||
+                tokens[i - 1].type == '(' ||
+                tokens[i - 1].type == AND ||
+                tokens[i - 1].type == OR ||
+                tokens[i - 1].type == EQ ||
+                tokens[i - 1].type == NEQ ||
+                tokens[i - 1].type == '<' ||
+                tokens[i - 1].type == '>' ||
+                tokens[i - 1].type == LEQ ||
+                tokens[i - 1].type == GEQ){
+                    tokens[i].type = DEREF;
+                }
+        }
+    }
+    
 	printf("\nPlease implement expr at expr.c\n");
 	fflush(stdout);
 	assert(0);
