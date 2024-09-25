@@ -197,7 +197,7 @@ int priority(int type){
     switch(type){
         case OR: return 1;
         case AND: return 2;
-        case '|': return 3:
+        case '|': return 3;
         case '^': return 4;
         case '&': return 5;
         case EQ:
@@ -255,24 +255,7 @@ uint32_t eval(int p,int q,bool *success){
             return ans;
         }
         else if (tokens[p].type==REG){
-            if(tokens[p].str[2]=='a')
-                return cpu.eax;
-            else if(tokens[p].str[2]=='b' && tokens[p].str[3]=='x')
-                return cpu.ebx;
-            else if(tokens[p].str[2]=='c')
-                return cpu.ecx;
-            else if(tokens[p].str[2]=='d' && tokens[p].str[3]=='x')
-                return cpu.edx;
-            else if(tokens[p].str[2]=='s' && tokens[p].str[3]=='i')
-                return cpu.esi;
-            else if(tokens[p].str[2]=='d' && tokens[p].str[3]=='i')
-                return cpu.edi;
-            else if(tokens[p].str[2]=='s' && tokens[p].str[3]=='p')
-                return cpu.esp;
-            else if(tokens[p].str[2]=='b' && tokens[p].str[3]=='p')
-                return cpu.ebp;
-            else
-                return cpu.eip;
+            return get_reg_val(tokens[p].str+1.success);
         }
         else
             return symbol(tokens[p].str,success);
