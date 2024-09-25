@@ -247,7 +247,7 @@ uint32_t eval(int p,int q,bool *success){
         return 0;
     }
     else if (p==q){
-        printf("%d==%d   %d\n",p,q,success);
+        printf("%d==%d   %d\n",p,q,*success);
         uint32_t ans=0;
         if(tokens[p].type==HEX){
             sscanf(tokens[p].str,"%x",&ans);
