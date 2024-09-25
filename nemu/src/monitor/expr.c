@@ -244,8 +244,8 @@ int domain_op(int p,int q){
     return op;
 }
 uint32_t eval(int p,int q,bool *success){
-    printf("p:%d q:%d\n",p,q);
-    printf("------------------------------------------------\n");
+    // printf("p:%d q:%d\n",p,q);
+    // printf("------------------------------------------------\n");
     if (p>q ||success==false){
         return 0;
     }
@@ -290,7 +290,7 @@ uint32_t eval(int p,int q,bool *success){
         }
         uint32_t val1=eval(p,op-1,success);
         uint32_t val2=eval(op+1,q,success);
-        printf("v1:%d v2:%d p:%d q:%d OP:%d\n",val1,val2,p,q,op);
+        // printf("v1:%d v2:%d p:%d q:%d OP:%d\n",val1,val2,p,q,op);
         switch(tokens[op].type){
             case '+': return val1+val2;
             case '-': return val1-val2;
