@@ -8,7 +8,7 @@ static void instr_execute_1op(){
     operand_read(&opr_src);
 
     if (opr_src.data_size == 8 && (opr_src.val & 0x80)) {
-        opr_src.val |= 0xFFFFFF00; // 扩展为 32 位
+        opr_src.val |= 0xFFFFFF00;
     }
 
     cpu.esp -= data_size / 8;
