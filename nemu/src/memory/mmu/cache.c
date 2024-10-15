@@ -3,7 +3,7 @@
 // init the cache
 void init_cache()
 {
-    printf("--------------\n");
+    
 	// implement me in PA 3-1
 }
 
