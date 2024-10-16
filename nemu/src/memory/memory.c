@@ -23,7 +23,7 @@ uint32_t paddr_read(paddr_t paddr, size_t len)
 {
 	uint32_t ret = 0;
 #ifdef CACHE_ENABLED
-		ret = hw_mem_read(paddr, len);     // 通过cache进行读
+		ret = cache_read(paddr, len);     // 通过cache进行读
 // 		printf("-------------------------------- cache_read() ------------------------------\n");
 #else
 		ret = hw_mem_read(paddr, len);
