@@ -92,6 +92,6 @@ uint32_t cache_read(paddr_t paddr, size_t len)
         }
     }
 	// implement me in PA 3-1
-	return ans;
+	return ans&(0xFFFFFFFF>>(32-len*8));
 }
 
