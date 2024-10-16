@@ -2,8 +2,14 @@
 #include<stdlib.h>
 extern void hw_mem_write(paddr_t paddr, size_t len, uint32_t data);
 
-// extern uint8_t hw_mem[];
+extern uint8_t hw_mem[];
+struct CacheLine{
+    bool valid_bit;
+    uint32_t mark;
+    uint8_t data[64];
+};
 struct CacheLine cache[1024];
+
 // init the cache
 void init_cache()
 {

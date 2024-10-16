@@ -4,11 +4,7 @@
 #include "nemu.h"
 
 #ifdef CACHE_ENABLED
-struct CacheLine{
-    bool valid_bit;
-    uint32_t mark;
-    uint8_t data[64];
-};
+
 // init the cache
 void init_cache();
 
