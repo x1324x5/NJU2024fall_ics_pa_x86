@@ -118,19 +118,15 @@ int parse_rm_32(uint32_t eip, MODRM modrm, OPERAND *opr)
 	{
 	case 0:
 		len += case_mod_00(eip, modrm, opr);
-		printf("0----------------------------------------------\n");
 		break;
 	case 1:
 		len += case_mod_01(eip, modrm, opr);
-		printf("1----------------------------------------------\n");
 		break;
 	case 2:
 		len += case_mod_10(eip, modrm, opr);
-		printf("2----------------------------------------------\n");
 		break;
 	case 3:
 		len += case_mod_11(eip, modrm, opr);
-		printf("3----------------------------------------------\n");
 		break;
 	}
 	return len;
@@ -140,6 +136,7 @@ int modrm_r_rm(uint32_t eip, OPERAND *r, OPERAND *rm)
 {
 	MODRM modrm;
 	modrm.val = instr_fetch(eip, 1);
+	printf("%x            %x            %x----------------------\n",modrm.val.rm,modrm.val.reg_opcode,modrm.val.mod);
 	r->type = OPR_REG;
 	r->addr = modrm.reg_opcode;
 	int len = parse_rm_32(eip, modrm, rm);
