@@ -68,10 +68,10 @@ uint32_t cache_read(paddr_t paddr, size_t len)
         index=i;
         break;
     }
-    if(paddr==0x3017f){
-        printf("%d----------------------------------------\n",index);
-        printf("%x----------------------------------------\n",hw_mem_read(0x3017f,4));
-    }
+    // if(paddr==0x3017f){
+    //     printf("%d----------------------------------------\n",index);
+    //     printf("%x----------------------------------------\n",hw_mem_read(0x3017f,4));
+    // }
     if(index==-1){
         int random_index=rand()%8;
         memcpy(cache[groups*8+random_index].data,hw_mem+(paddr_t)((paddr>>6)<<6),64);
@@ -97,6 +97,7 @@ uint32_t cache_read(paddr_t paddr, size_t len)
             uint32_t tmp1,tmp2;
             memcpy(&tmp1,&(cache[groups*8+index].data[addr64]),64-addr64);
             tmp2=cache_read((((paddr>>6)+1)<<6),len-(64-addr64));
+            printf("\ntmp1:%x                    tmp2:%x----------------------------------------",tmp1,tmp2);
             tmp2=tmp2<<(8*(64-addr64));
             ans=tmp2|tmp1;
         }
