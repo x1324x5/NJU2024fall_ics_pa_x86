@@ -69,6 +69,7 @@ uint32_t cache_read(paddr_t paddr, size_t len)
         cache[groups*8+random_index].valid_bit=1;
         if(addr64+len<=64){
             memcpy(&ans,&(cache[groups*8+random_index].data[addr64]),len);
+            printf("%08X-------------------------------------------------------\n",ans);
         }
         else{
             uint32_t tmp1,tmp2;
@@ -77,7 +78,7 @@ uint32_t cache_read(paddr_t paddr, size_t len)
             tmp2=tmp2<<(8*(64-addr64));
             ans=tmp1|tmp2;
         }
-        printf("%08X-------------------------------------------------------\n",ans);
+        
     }
     else{
         if(addr64+len<=64){
