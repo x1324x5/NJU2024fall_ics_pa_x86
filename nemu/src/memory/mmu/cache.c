@@ -77,7 +77,7 @@ uint32_t cache_read(paddr_t paddr, size_t len)
             tmp2=tmp2<<(8*(64-addr64));
             ans=tmp1|tmp2;
         }
-        printf("%d-------------------------------------------------------\n",ans);
+        printf("%08X-------------------------------------------------------\n",ans);
     }
     else{
         if(addr64+len<=64){
