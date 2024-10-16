@@ -114,7 +114,7 @@ int parse_rm_32(uint32_t eip, MODRM modrm, OPERAND *opr)
 	int len = 1; // modr/m
 	if (verbose)
 		clear_operand_mem_addr(opr);
-	printf("%d-------------------------------------------------\n");
+	printf("%d-------------------------------------------------\n",modrm.mod);
 	switch (modrm.mod)
 	{
 	case 0:
