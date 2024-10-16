@@ -34,7 +34,7 @@ void print_asm_1(char *instr, char *suffix, uint8_t len, OPERAND *opr_1)
 		int i;
 		for (i = 0; i < len; i++)
 		{
-			printf("%02x ", instr_fetch(cpu.eip + i, 1));
+			printf("%08x ", instr_fetch(cpu.eip + i, 1));
 		}
 		for (i = 0; i <= MAX_INSTR_BYTES - len; i++)
 			printf("   ");
