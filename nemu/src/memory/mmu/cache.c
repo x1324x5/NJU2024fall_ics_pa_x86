@@ -98,7 +98,7 @@ uint32_t cache_read(paddr_t paddr, size_t len)
             memcpy(&tmp1,&(cache[groups*8+index].data[addr64]),64-addr64);
             tmp2=cache_read((((paddr>>6)+1)<<6),len-(64-addr64));
             printf("\n          tmp1 before :%x-------------------  addr64::%u----------------\n",tmp1,addr64);
-            tmp1=tmp1&(0xffffffff>>(32-(64-addr64)));
+            tmp1=tmp1&(0xffffffff>>(32-8*(64-addr64)));
             printf("\ntmp1:%x                    tmp2:%x----------------------------------------\n",tmp1,tmp2);
             tmp2=tmp2<<(8*(64-addr64));
             ans=tmp2|tmp1;
