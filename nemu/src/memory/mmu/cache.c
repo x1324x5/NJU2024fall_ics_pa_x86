@@ -68,6 +68,9 @@ uint32_t cache_read(paddr_t paddr, size_t len)
         index=i;
         break;
     }
+    if(paddr==0x3017f){
+        printf("%d----------------------------------------\n",index);s
+    }
     if(index==-1){
         int random_index=rand()%8;
         memcpy(cache[groups*8+random_index].data,hw_mem+(paddr_t)((paddr>>6)<<6),64);
