@@ -86,6 +86,7 @@ int case_mod_10(uint32_t eip, MODRM modrm, OPERAND *opr)
 		opr->addr = cpu.gpr[modrm.rm]._32;
 		opr->mem_addr.base = modrm.rm;
 		disp32 = (int32_t)instr_fetch(eip + 1, 4);
+		printf("%X  %d-------------------------\n",disp32,disp32);
 		len += 4; // disp32
 		if (modrm.rm == 5)
 		{ // EBP
@@ -136,7 +137,6 @@ int modrm_r_rm(uint32_t eip, OPERAND *r, OPERAND *rm)
 {
 	MODRM modrm;
 	modrm.val = instr_fetch(eip, 1);
-	printf("%x            %x            %x----------------------\n",modrm.val.rm,modrm.val.reg_opcode,modrm.val.mod);
 	r->type = OPR_REG;
 	r->addr = modrm.reg_opcode;
 	int len = parse_rm_32(eip, modrm, rm);
