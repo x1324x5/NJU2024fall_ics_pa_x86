@@ -1,7 +1,7 @@
 #include "memory/mmu/cache.h"
 #include<stdlib.h>
 extern void hw_mem_write(paddr_t paddr, size_t len, uint32_t data);
-extern uint32_t hw_mem_write(paddr_t paddr,size_t len);
+extern uint32_t hw_mem_read(paddr_t paddr,size_t len);
 extern uint8_t hw_mem[];
 struct CacheLine{
     bool valid_bit;
