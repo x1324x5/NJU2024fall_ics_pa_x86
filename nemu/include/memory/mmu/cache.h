@@ -5,7 +5,7 @@
 
 #ifdef CACHE_ENABLED
 struct CacheLine{
-    bool valid_bit=0;
+    bool valid_bit;
     uint32_t mark;
     uint8_t data[64];
 };
