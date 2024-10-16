@@ -69,7 +69,7 @@ uint32_t cache_read(paddr_t paddr, size_t len)
         break;
     }
     if(paddr==0x3017f){
-        printf("%d----------------------------------------\n",index);s
+        printf("%d----------------------------------------\n",index);
     }
     if(index==-1){
         int random_index=rand()%8;
