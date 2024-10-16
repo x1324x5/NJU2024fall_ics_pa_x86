@@ -66,13 +66,13 @@ uint32_t cache_read(paddr_t paddr, size_t len)
             uint32_t tmp1,tmp2;
             memcpy(&tmp1,&(cache[groups*8+random_index].data[addr64]),64-addr64);
             tmp2=cache_read((((paddr>>6)+1)<<6),len-(64-addr64));
-            tmp2=tmp2<<(8*(64-addr64));
+            tmp1=tmp1<<(8*(64-addr64));
             ans=tmp1|tmp2;
         }
     }
     else{
         if(addr64+len<=64){
-            memcpy(&ans,&(cache[groups*8+index].data[addr64]),len);
+            memcpy(&ans,&(cache[groups*8+index].data+addr64),len);
         }
         else{
             uint32_t tmp1,tmp2;
