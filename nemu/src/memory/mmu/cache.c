@@ -1,7 +1,7 @@
 #include "memory/mmu/cache.h"
 #include<stdlib.h>
 extern void hw_mem_write(paddr_t paddr, size_t len, uint32_t data);
-CacheLine cache[1024];
+struct CacheLine cache[1024];
 // init the cache
 void init_cache()
 {
