@@ -1,22 +1,86 @@
 #include "memory/mmu/cache.h"
-
+#include<stdlib.h>
+extern void hw_mem_write(paddr_t paddr, size_t len, uint32_t data);
+CacheLine cache[1024];
 // init the cache
 void init_cache()
 {
-    
-	// implement me in PA 3-1
+    for(int i=0;i<1024;++i)
+        cache[i].valid_bit=0;
 }
 
 // write data to cache
 void cache_write(paddr_t paddr, size_t len, uint32_t data)
 {
+    uint32_t groups=(paddr>>6)&0x7F;
+    uint32_t mrk=paddr>>13;
+    uint32_t addr64=paddr&0x3F;
+    int index=-1;
+    for(int i=0;i<8;i++){
+        if(!cache[groups*8+i].valid_bit|| cache[groups*8+i].mark!=mrk)
+            continue;
+        index=i;
+        break;
+    }
+    if(index==-1){
+        hw_mem_write(paddr,len,data);
+    }
+    else{//命中
+        if(addr64+len<=64){
+            memcpy(&(cache[groups*8+index].data[addr64]),&data,len);
+        }
+        else{
+            memcpy(&(cache[groups*8+index].data[addr64]),&data,64-addr64);
+            cache_write((((paddr>>6)+1)<<6),len-(64-addr64),data>>(8*(64-addr64)));
+        }
+        hw_mem_write(paddr,len,data);
+    }
 	// implement me in PA 3-1
 }
 
 // read data from cache
 uint32_t cache_read(paddr_t paddr, size_t len)
 {
+    uint32_t groups=(paddr>>6)&0x7F;
+    uint32_t mrk=paddr>>13;
+    uint32_t addr64=paddr&0x3F;
+    int index=-1;
+    uint32_t ans;
+    for(int i=0;i<8;++i){
+        if(!cache[groups*8+i].valid_bit ||cache[groups*8+i].mark!=mrk)
+            continue;
+        index=i;
+        break;
+    }
+    if(index==-1){
+        int random_index=rand()%8;
+        memcpy(cache[groups*8+random_index].data,hw_mem+(paddr_t)((paddr>>6)<<6),64);
+        cache[groups*8+random_index].mark=mrk;
+        cache[groups*8+random_index].valid_bit=1;
+        if(addr64+len<=64){
+            memcpy(&ans,cache[groups*8+random_index].data[addr64],len);
+        }
+        else{
+            uint32_t tmp1,tmp2;
+            memcpy(&tmp1,cache[groups*8+random_index].data[addr64],64-addr64);
+            tmp2=cache_read((((paddr>>6)+1)<<6),len-(64-addr64));
+            tmp2=tmp2<<(8*(64-addr64));
+            ans=tmp1|tmp2;
+        }
+    }
+    else{
+        if(addr64+len<=64){
+            memcpy(&ans,cache[groups*8+index].data[addr64],len);
+        }
+        else{
+            uint32_t tmp1,tmp2;
+            memcpy(&tmp1,cache[groups*8+index].data[addr64],64-addr64);
+            tmp2=cache_read((((paddr>>6)+1)<<6),len-(64-addr64));
+            tmp1=tmp1<<(8*(64-addr64));
+            ans=tmp2|tmp1;
+        }
+    }
 	// implement me in PA 3-1
-	return 0;
+	return ans;
 }
 

@@ -61,6 +61,8 @@ void vaddr_write(vaddr_t vaddr, uint8_t sreg, size_t len, uint32_t data)
 	laddr_write(vaddr, len, data);
 }
 
+
+
 void init_mem()
 {
 	// clear the memory on initiation
