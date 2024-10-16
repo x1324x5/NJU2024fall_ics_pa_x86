@@ -136,6 +136,7 @@ int modrm_r_rm(uint32_t eip, OPERAND *r, OPERAND *rm)
 {
 	MODRM modrm;
 	modrm.val = instr_fetch(eip, 1);
+	printf("%x-------------------------------------------------------------\n",modrm.val);
 	r->type = OPR_REG;
 	r->addr = modrm.reg_opcode;
 	int len = parse_rm_32(eip, modrm, rm);
