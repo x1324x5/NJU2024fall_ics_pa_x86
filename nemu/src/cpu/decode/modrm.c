@@ -114,6 +114,7 @@ int parse_rm_32(uint32_t eip, MODRM modrm, OPERAND *opr)
 	int len = 1; // modr/m
 	if (verbose)
 		clear_operand_mem_addr(opr);
+	printf("%d-------------------------------------------------\n");
 	switch (modrm.mod)
 	{
 	case 0:
@@ -136,7 +137,6 @@ int modrm_r_rm(uint32_t eip, OPERAND *r, OPERAND *rm)
 {
 	MODRM modrm;
 	modrm.val = instr_fetch(eip, 1);
-	printf("%x-------------------------------------------------------------\n",modrm.val);
 	r->type = OPR_REG;
 	r->addr = modrm.reg_opcode;
 	int len = parse_rm_32(eip, modrm, rm);
