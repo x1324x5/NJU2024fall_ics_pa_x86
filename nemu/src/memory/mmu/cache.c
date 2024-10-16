@@ -1,7 +1,7 @@
 #include "memory/mmu/cache.h"
 #include<stdlib.h>
 extern void hw_mem_write(paddr_t paddr, size_t len, uint32_t data);
-
+extern uint32_t hw_mem_write(paddr_t paddr,size_t len);
 extern uint8_t hw_mem[];
 struct CacheLine{
     bool valid_bit;
@@ -70,6 +70,7 @@ uint32_t cache_read(paddr_t paddr, size_t len)
     }
     if(paddr==0x3017f){
         printf("%d----------------------------------------\n",index);
+        printf("%x----------------------------------------\n",hw_mem_read(0x3017f,4));
     }
     if(index==-1){
         int random_index=rand()%8;
