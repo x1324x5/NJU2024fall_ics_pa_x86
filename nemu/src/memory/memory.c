@@ -23,7 +23,8 @@ uint32_t paddr_read(paddr_t paddr, size_t len)
 {
 	uint32_t ret = 0;
 #ifdef CACHE_ENABLED
-		ret = hw_mem_read(paddr, len);     // 通过cache进行读
+		ret = cache_read(paddr, len);     // 通过cache进行读
+		printf("------ cache_read() ------\n");
 #else
 		ret = hw_mem_read(paddr, len);
 #endif
@@ -33,7 +34,8 @@ uint32_t paddr_read(paddr_t paddr, size_t len)
 void paddr_write(paddr_t paddr, size_t len, uint32_t data) 
 {
 #ifdef CACHE_ENABLED
-		hw_mem_write(paddr, len, data);    // 通过cache进行写
+		cache_write(paddr, len, data);    // 通过cache进行写
+		printf("------ cache_write() ------\n");
 #else
 		hw_mem_write(paddr, len, data);
 #endif
