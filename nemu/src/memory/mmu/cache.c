@@ -35,7 +35,7 @@ void cache_write(paddr_t paddr, size_t len, uint32_t data)
             hw_mem_write(paddr,len,data);
         else{
             hw_mem_write(paddr,64-addr64,data);
-            cache_write((((paddr>>6)+1)<<6),len-(64-addr64),data>>(8*(64-addr64)));
+            // cache_write((((paddr>>6)+1)<<6),len-(64-addr64),data>>(8*(64-addr64)));
         }
     }
     else{//命中
