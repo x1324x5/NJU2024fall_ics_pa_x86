@@ -26,7 +26,7 @@ void print_asm_1(char *instr, char *suffix, uint8_t len, OPERAND *opr_1)
 {
 	if (verbose)
 	{
-	   // printf("len:%d\n",len);
+	    printf("len:%d\n",len);
 		if (len > MAX_INSTR_BYTES)
 			len = MAX_INSTR_BYTES;
 		parse_operand_address(opr_1, addr_str_1);
