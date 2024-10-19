@@ -17,10 +17,10 @@ void load_sreg(uint8_t sreg)
 	/* TODO: load the invisibile part of the segment register 'sreg' by reading the GDT.
 	 * The visible part of 'sreg' should be assigned by mov or ljmp already.
 	 */
-	 SegDesc SegD=hw_mem[cpu.gdtr.base+8*cpu.segReg[sreg].index];
-	 uint32_t base_=SegD.base_15_0+SegD.base_23_16<<16+SegD.base_31_24<<24;
-	 uint32_t pre_=SegD.privilege_level;
-	 uint32_t limit_=SegD.limit_15_0+SegD.limit_19_16<<16;
+	 SegDesc *SegD=(SegDesc *)(hw_mem+cpu.gdtr.base+8*cpu.segReg[sreg].index);
+	 uint32_t base_=SegD->base_15_0+(SegD->base_23_16<<16)+(SegD->base_31_24<<24);
+	 uint32_t pre_=SegD->privilege_level;
+	 uint32_t limit_=SegD->limit_15_0+(SegD->limit_19_16<<16);
 	 cpu.segReg[sreg].base=base_;
 	 cpu.segReg[sreg].limit=limit_;
 	 cpu.segReg[sreg].privilege_level=pre_;
