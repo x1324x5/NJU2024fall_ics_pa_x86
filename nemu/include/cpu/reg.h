@@ -98,7 +98,7 @@ typedef struct
 
 
 
-
+#ifdef IA32_SEG
 	GDTR gdtr; // GDTR, todo: define type GDTR
 	// segment registers, todo: define type SegReg
 	union {
@@ -110,9 +110,9 @@ typedef struct
 	};
 	// control registers, todo: define type CR0
 	CR0 cr0;
-
+#else
 	uint8_t dummy_seg[142]; // make __ref_ instructions safe to use
-
+#endif
 #ifdef IA32_PAGE
 	// control registers, todo: define type CR3
 	CR3 cr3;
