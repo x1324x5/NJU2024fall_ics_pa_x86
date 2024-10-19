@@ -37,7 +37,6 @@ make_instr_func(jmp_far_imm){
     offset.sreg=SREG_CS;
     offset.addr=eip+1;
     operand_read(&offset);
-    
     seg.type=OPR_IMM;
     seg.addr=eip+5;
     seg.data_size=16;
@@ -46,7 +45,7 @@ make_instr_func(jmp_far_imm){
     cpu.eip=offset.val;
     print_asm_1("jmp","",7,&offset);
     
-    return 7;
+    return 0;
 }
 make_instr_func(jmp_near_indirect){
    int len=1;
