@@ -15,6 +15,8 @@ make_instr_func(lgdt){
     operand_read(&m);
     cpu.gdtr.base=m.val;
     print_asm_1("lgdt","",len,&m);
-    printf("-----------------------------------\n%2x %2x %2x %2x\n",hw_mem[eip],hw_mem[eip+1],hw_mem[eip+2],hw_mem[eip+3]);
+    printf("\n");
+    for(int i=-2;i<=20;++i)
+        printf("%02x ",hw_mem[eip+i]);
     return len;
 }
