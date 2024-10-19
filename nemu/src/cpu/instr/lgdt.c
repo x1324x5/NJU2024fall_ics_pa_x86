@@ -14,5 +14,6 @@ make_instr_func(lgdt){
     m.addr+=2;
     operand_read(&m);
     cpu.gdtr.base=m.val;
+    print_asm_1("lgdt","",len,&m);
     return len;
 }
