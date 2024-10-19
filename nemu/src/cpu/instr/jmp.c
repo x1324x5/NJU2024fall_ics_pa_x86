@@ -32,18 +32,20 @@ make_instr_func(jmp_short){
 }
 make_instr_func(jmp_far_imm){
     OPERAND seg,offset;
+    
     offset.type=OPR_IMM;
     offset.data_size=32;
     offset.sreg=SREG_CS;
     offset.addr=eip+1;
     operand_read(&offset);
+    print_asm_1("jmp","",7,&offset);
     seg.type=OPR_IMM;
     seg.addr=eip+5;
     seg.data_size=16;
     seg.sreg=SREG_CS;
     operand_read(&seg);
     cpu.eip=offset.val;
-    print_asm_1("jmp","",7,&offset);
+    
     
     return 0;
 }
