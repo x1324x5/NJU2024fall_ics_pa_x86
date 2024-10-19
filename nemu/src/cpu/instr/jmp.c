@@ -44,7 +44,7 @@ make_instr_func(jmp_far_imm){
     seg.sreg=SREG_CS;
     operand_read(&seg);
     cpu.eip=offset.val;
-    print_asm_2("jmp","",7,&offset,&seg);
+    print_asm_1("jmp","",7,&offset,&seg);
     
     return 7;
 }
