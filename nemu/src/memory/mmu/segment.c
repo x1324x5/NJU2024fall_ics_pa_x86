@@ -26,6 +26,6 @@ void load_sreg(uint8_t sreg)
 	 cpu.segReg[sreg].privilege_level=pre_;
 	 assert(base_==0);
 	 assert(limit_==0xFFFFF);
-	 assert(SegD.granularity==1);
-	 assert(SegD.present==1);
+	 assert(SegD->granularity==1);
+	 assert(SegD->present==1);
 }
