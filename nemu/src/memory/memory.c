@@ -41,12 +41,51 @@ void paddr_write(paddr_t paddr, size_t len, uint32_t data)
 
 uint32_t laddr_read(laddr_t laddr, size_t len)
 {
-	return paddr_read(laddr, len);
+#ifndef IA32_PAGE
+	paddr_read(laddr, len);
+#else
+    paddr_t padd=laddr;
+    if(cpu.cr0.pg==1){
+        if((laddr>>12)!=(laddr+len-1>>12)){
+            uint32_t lenfirst=(((laddr>>12)+1)<<12)-laddr;
+            uint32_t first=paddr_read(page_translate(laddr),lenfirst);
+            uint32_t second=paddr_read(page_translate(((laddr>>12)+1)<<12),len-lenfirst);
+            return (second<<(8*lenfirst))+first;
+        }
+        else{
+            padd=page_translate(laddr);
+            return paddr_read(padd,len);
+        }
+    }
+    else{
+        return paddr_read(padd,len);
+    }
+#endif
 }
 
 void laddr_write(laddr_t laddr, size_t len, uint32_t data)
 {
+#ifndef IA32_PAGE
 	paddr_write(laddr, len, data);
+#else
+    paddr_t padd=laddr;
+    if(cpu.cr0.pg==1){
+        if((laddr>>12)!=(laddr+len-1>>12)){
+            uint32_t lenfirst=(((laddr>>12)+1)<<12)-laddr;
+            uint32_t first=data&(0xffffffff>>(32-8*lenfirst));
+            uint32_t second=data>>(32-8*lenfirst);
+            paddr_write(page_translate(laddr),lenfirst,first);
+            paddr_write(page_translate((laddr>>12)+1)<<12),len-lenfirst,second);
+        }
+        else{
+            padd=page_translate(laddr);
+            paddr_write(padd,len,data);
+        }
+    }
+    else{
+        paddr_write(padd,len,data);
+    }
+#endif
 }
 
 uint32_t vaddr_read(vaddr_t vaddr, uint8_t sreg, size_t len)
