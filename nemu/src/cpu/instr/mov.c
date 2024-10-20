@@ -19,7 +19,6 @@ make_instr_impl_2op(mov, a, o, b)
 make_instr_impl_2op(mov, a, o, v)
 make_instr_impl_2op(mov, o, a, b)
 make_instr_impl_2op(mov, o, a, v)
-make_instr_imp1_2op(mov,rm,s,w)
 
 make_instr_func(mov_rm2s_w){
     int len=1;
