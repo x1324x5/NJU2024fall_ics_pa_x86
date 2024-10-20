@@ -2,7 +2,7 @@
 
 int test_data[] = {1, 0};
 int ans[] = {2,1,1,0};
-#define NR_DATA (sizeof(test_data) / sizeof(test_data[0]))
+#define NR_DATA 2
 
 int main()
 {
