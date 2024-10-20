@@ -39,7 +39,7 @@ uint32_t loader()
 
 			// remove this panic!!!
 // 			panic("Please implement the loader");
-            uint8_t *st=(uint8_t *)mm_malloc(ph->vaddr,p_memsz);
+            uint8_t *st=(uint8_t *)mm_malloc(ph->p_vaddr,ph->p_memsz);
             memcpy(st,(uint8_t *)elf+ph->p_offset,ph->p_filesz);
             memset(st+ph->p_filesz,0,ph->p_memsz-ph->p_filesz);
 
