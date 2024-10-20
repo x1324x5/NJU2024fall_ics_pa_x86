@@ -75,7 +75,7 @@ void laddr_write(laddr_t laddr, size_t len, uint32_t data)
             uint32_t first=data&(0xffffffff>>(32-8*lenfirst));
             uint32_t second=data>>(32-8*lenfirst);
             paddr_write(page_translate(laddr),lenfirst,first);
-            paddr_write(page_translate((laddr>>12)+1)<<12),len-lenfirst,second);
+            paddr_write(page_translate(((laddr>>12)+1)<<12),len-lenfirst,second);
         }
         else{
             padd=page_translate(laddr);
