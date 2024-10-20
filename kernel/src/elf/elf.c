@@ -39,11 +39,8 @@ uint32_t loader()
 
 			// remove this panic!!!
 // 			panic("Please implement the loader");
-            uint8_t *wr;
-#ifndef IA32_PAGE
-            wr=(void *)ph->p_vaddr;
-#else
-            wr=(void *)mm_malloc(ph->p_vaddr,ph->p_memsz);
+#ifdef IA32_PAGE
+            mm_malloc(ph->p_vaddr,ph->p_memsz);
 #endif
 
 /* TODO: copy the segment from the ELF file to its proper memory area */
