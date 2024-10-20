@@ -42,7 +42,7 @@ void paddr_write(paddr_t paddr, size_t len, uint32_t data)
 uint32_t laddr_read(laddr_t laddr, size_t len)
 {
 #ifndef IA32_PAGE
-	paddr_read(laddr, len);
+	return paddr_read(laddr, len);
 #else
     paddr_t padd=laddr;
     if(cpu.cr0.pg==1){
