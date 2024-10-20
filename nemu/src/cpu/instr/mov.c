@@ -29,6 +29,34 @@ make_instr_func(mov_rm2s_w){
     load_sreg(3);
     return len;
 }
+
+make_instr_func(mov_c2r_l){
+    int len=1;
+    opr_src.data_size=32;
+    opr_dest.data_size=32;
+    len+=modrm_r_rm(eip+1,&opr_dest,&opr_src);
+    opr_src.type=OPR_CREG;
+    operand_read(&opr_src);
+    opr_dest.val=opr_src.val;
+    operand_write(&opr_dest);
+    print_asm_2("mov","",len,&opr_src,&opr_dest);
+    return len;
+}
+make_instr_func(mov_r2c_l){
+    int len=1;
+    OPERAND r,rm;
+    r.data_size=32;
+    rm.data_size=32;
+    len+=modrm_r_rm(eip+1,&r,&rm);
+    
+    operand_read(&rm);
+    r.type=OPR_CREG;
+    r.val=rm.val;
+    operand_write(&r);
+    
+    print_asm_2("mov","",len,&rm,&r);
+    return len;
+}
 make_instr_func(mov_zrm82r_v) {
 	int len = 1;
 	OPERAND r, rm;
