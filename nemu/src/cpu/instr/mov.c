@@ -20,6 +20,16 @@ make_instr_impl_2op(mov, a, o, v)
 make_instr_impl_2op(mov, o, a, b)
 make_instr_impl_2op(mov, o, a, v)
 make_instr_imp1_2op(mov,rm,s,w)
+
+make_instr_func(mov_rm2s_w){
+    int len=1;
+    opr_src.data_size=16;
+    len+=modrm_rm(eip+1,&opr_src);
+    operand_read(&opr_src);
+    cpu.segReg[3].val=opr_src.val;
+    load_sreg(3);
+    return len;
+}
 make_instr_func(mov_zrm82r_v) {
 	int len = 1;
 	OPERAND r, rm;
