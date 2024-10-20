@@ -46,7 +46,7 @@ uint32_t laddr_read(laddr_t laddr, size_t len)
 #else
     paddr_t padd=laddr;
     if(cpu.cr0.pg==1){
-        if((laddr>>12)!=(laddr+len-1>>12)){
+        if((laddr>>12)!=((laddr+len-1)>>12)){
             uint32_t lenfirst=(((laddr>>12)+1)<<12)-laddr;
             uint32_t first=paddr_read(page_translate(laddr),lenfirst);
             uint32_t second=paddr_read(page_translate(((laddr>>12)+1)<<12),len-lenfirst);
@@ -70,7 +70,7 @@ void laddr_write(laddr_t laddr, size_t len, uint32_t data)
 #else
     paddr_t padd=laddr;
     if(cpu.cr0.pg==1){
-        if((laddr>>12)!=(laddr+len-1>>12)){
+        if((laddr>>12)!=((laddr+len-1)>>12)){
             uint32_t lenfirst=(((laddr>>12)+1)<<12)-laddr;
             uint32_t first=data&(0xffffffff>>(32-8*lenfirst));
             uint32_t second=data>>(32-8*lenfirst);
