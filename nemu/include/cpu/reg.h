@@ -122,12 +122,12 @@ typedef struct
 
 
 
-#ifdef IA32_PAGE
+// #ifdef IA32_PAGE
 	// control registers, todo: define type CR3
 	CR3 cr3;
-#else
+// #else
 	uint8_t dummy_page[4];
-#endif
+// #endif
 
 #ifdef IA32_INTR
 	// interrupt
