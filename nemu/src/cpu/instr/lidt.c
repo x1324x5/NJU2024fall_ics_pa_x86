@@ -9,8 +9,13 @@ make_instr_func(lidt){
     len+=modrm_rm(eip+1,&m);
     operand_read(&m);
     cpu.idtr.limit=m.val;
-    
-    m.data_size=32;
+
+    if(data_size==32){
+        m.data_size=32;
+    }
+    else{
+        m.data_size=24;
+    }
     m.addr+=2;
     operand_read(&m);
     cpu.idtr.base=m.val;
