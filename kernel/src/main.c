@@ -85,7 +85,7 @@ void init_cond()
 	/* Write some test data to the video memory. */
 	video_mapping_write_test();
 #endif
-    BREAK_POINT;
+
 	/* Load the program. */
 	uint32_t eip = loader();
 	BREAK_POINT;
