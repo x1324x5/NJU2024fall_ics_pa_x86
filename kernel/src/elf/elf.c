@@ -21,6 +21,7 @@ uint32_t loader()
 
 #ifdef HAS_DEVICE_IDE
 	uint8_t buf[4096];
+	BREAK_POINT;
 	ide_read(buf, ELF_OFFSET_IN_DISK, 4096);
 	elf = (void *)buf;
 	Log("ELF loading from hard disk.");
@@ -32,7 +33,6 @@ uint32_t loader()
 	/* Load each program segment */
 	ph = (void *)elf + elf->e_phoff;
 	eph = ph + elf->e_phnum;
-	BREAK_POINT;
 	for (; ph < eph; ph++)
 	{
 		if (ph->p_type == PT_LOAD)
