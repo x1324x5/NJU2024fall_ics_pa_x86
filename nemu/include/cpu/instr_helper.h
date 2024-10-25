@@ -98,7 +98,6 @@ void print_asm_3(char *instr, char *suffix, uint8_t len, OPERAND *opr_1, OPERAND
 #define decode_operand_i    \
 	opr_src.type = OPR_IMM; \
 	opr_src.sreg = SREG_CS; \
-	printf("You have reached here safely\n"); \
 	opr_src.addr = eip + 1; \
 	len += opr_src.data_size / 8;
 
