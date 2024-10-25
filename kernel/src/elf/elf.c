@@ -26,8 +26,9 @@ uint32_t loader()
 #else
 
 	elf = (void *)0x0;
-	BREAK_POINT;
+	
 	Log("ELF loading from ram disk.");
+	BREAK_POINT;
 #endif
 	/* Load each program segment */
 	ph = (void *)elf + elf->e_phoff;
