@@ -24,11 +24,11 @@ uint32_t loader()
 	elf = (void *)buf;
 	Log("ELF loading from hard disk.");
 #else
-    BREAK_POINT;
+
 	elf = (void *)0x0;
 	Log("ELF loading from ram disk.");
 #endif
-
+BREAK_POINT;
 	/* Load each program segment */
 	ph = (void *)elf + elf->e_phoff;
 	eph = ph + elf->e_phnum;
