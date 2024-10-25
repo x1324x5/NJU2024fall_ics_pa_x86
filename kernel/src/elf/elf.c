@@ -27,7 +27,7 @@ uint32_t loader()
     BREAK_POINT //pass
 	elf = (void *)0x0;
 // 	BREAK_POINT
-	Log("ELF loading from ram disk.");
+	Log("0");
 // 	BREAK_POINT 
 #endif
 	/* Load each program segment */
