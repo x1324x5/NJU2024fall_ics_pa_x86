@@ -31,6 +31,7 @@ uint32_t loader()
 // 	BREAK_POINT;
 #endif
 	/* Load each program segment */
+    BREAK_POINT;
 	ph = (void *)elf + elf->e_phoff;
 	eph = ph + elf->e_phnum;
 	for (; ph < eph; ph++)
