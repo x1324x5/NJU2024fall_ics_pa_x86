@@ -18,10 +18,10 @@ uint32_t loader()
 {
 	Elf32_Ehdr *elf;
 	Elf32_Phdr *ph, *eph;
-    BREAK_POINT;
+    // BREAK_POINT;
 #ifdef HAS_DEVICE_IDE
 	uint8_t buf[4096];
-	BREAK_POINT;
+// 	BREAK_POINT;
 	ide_read(buf, ELF_OFFSET_IN_DISK, 4096);
 	elf = (void *)buf;
 	Log("ELF loading from hard disk.");
