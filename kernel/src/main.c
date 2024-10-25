@@ -60,7 +60,7 @@ void init_cond()
 	 * Note that system call is the only exception implemented in NEMU.
 	 */
 	init_idt();
-    BREAK_POINT;
+
 	/* Enable interrupts. */
 	sti();
 #endif
@@ -74,7 +74,7 @@ void init_cond()
 	/* Initialize the memory manager. */
 	init_mm();
 #endif
-
+    BREAK_POINT;
 	/* Output a welcome message.
 	 * Note that the output is actually performed only when
 	 * the serial port is available in NEMU.
