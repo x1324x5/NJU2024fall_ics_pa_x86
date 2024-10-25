@@ -9,6 +9,11 @@ typedef struct{
     uint32_t base:32;
 }GDTR;
 
+typedef struct{
+    uint32_t limit:16;
+    uint32_t base :32;
+}IDTR;
+
 typedef union {
 	struct {
 		uint32_t pe :1;
@@ -50,6 +55,8 @@ typedef union {
         };
         uint32_t val;
 }CR3;
+
+
 // define the structure of registers
 typedef struct
 {
