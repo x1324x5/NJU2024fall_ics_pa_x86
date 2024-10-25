@@ -74,7 +74,7 @@ void init_cond()
 	/* Initialize the memory manager. */
 	init_mm();
 #endif
-    BREAK_POINT;
+
 	/* Output a welcome message.
 	 * Note that the output is actually performed only when
 	 * the serial port is available in NEMU.
@@ -87,6 +87,7 @@ void init_cond()
 #endif
 	/* Load the program. */
 	uint32_t eip = loader();
+	BREAK_POINT;
 #ifdef HAS_DEVICE_VGA
 	/* Read data in the video memory to check whether 
 	 * the test data is written sucessfully.
