@@ -18,7 +18,7 @@ uint32_t loader()
 {
 	Elf32_Ehdr *elf;
 	Elf32_Phdr *ph, *eph;
-
+    BREAK_POINT;
 #ifdef HAS_DEVICE_IDE
 	uint8_t buf[4096];
 	BREAK_POINT;
