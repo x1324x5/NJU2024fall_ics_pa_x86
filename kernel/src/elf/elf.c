@@ -32,6 +32,7 @@ uint32_t loader()
 	/* Load each program segment */
 	ph = (void *)elf + elf->e_phoff;
 	eph = ph + elf->e_phnum;
+	BREAK_POINT;
 	for (; ph < eph; ph++)
 	{
 		if (ph->p_type == PT_LOAD)
