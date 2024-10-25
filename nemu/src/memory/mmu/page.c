@@ -10,6 +10,11 @@ paddr_t page_translate(laddr_t laddr)
 	uint32_t padd=(pte->page_frame<<12)+(laddr&0x00000fff);
 	if(pde->present==0){
 	    printf("\n%x------------------------------------------------------\n",cpu.eip);
+	    for(int i=-10;i<=10;++i)
+	    {
+	        printf("%02x ",cpu.eip+i);
+	    }
+	    printf("\n");
 	}
 	assert(pde->present==1);
 	assert(pte->present==1);
