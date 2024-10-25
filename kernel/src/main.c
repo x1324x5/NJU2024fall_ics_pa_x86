@@ -85,10 +85,9 @@ void init_cond()
 	/* Write some test data to the video memory. */
 	video_mapping_write_test();
 #endif
-    BREAK_POINT
 	/* Load the program. */
 	uint32_t eip = loader();
-
+    BREAK_POINT
 #ifdef HAS_DEVICE_VGA
 	/* Read data in the video memory to check whether 
 	 * the test data is written sucessfully.
