@@ -32,7 +32,7 @@ void init()
 				 :
 				 : "i"(KOFFSET));
 #endif
-
+    BREAK_POINT;
 /* Jump to init_cond() to continue initialization. */
 // need to plus the offset 0xc0000000 if using gcc-6, strange
 #ifdef IA32_PAGE
