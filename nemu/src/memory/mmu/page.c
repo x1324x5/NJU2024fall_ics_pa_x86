@@ -8,14 +8,10 @@ paddr_t page_translate(laddr_t laddr)
 	PDE* pde=(PDE*)(hw_mem+(cpu.cr3.pdtr<<12)+4*((laddr>>22)&0x000003ff));
 	PTE* pte=(PTE*)(hw_mem+(pde->page_frame<<12)+4*((laddr>>12)&0x000003ff));
 	uint32_t padd=(pte->page_frame<<12)+(laddr&0x00000fff);
+	if(pde->present==0){
+	    printf("%x------------------------------------------------------\n",cpu.eip);
+	}
 	assert(pde->present==1);
-	assert(pte->present==1);
-	return padd;
-#else
-	return tlb_read(laddr) | (laddr & PAGE_MASK);
-#endif
-}
-==1);
 	assert(pte->present==1);
 	return padd;
 #else
