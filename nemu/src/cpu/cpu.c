@@ -107,6 +107,7 @@ void exec(uint32_t n)
 	do_devices();
 #endif
 #ifdef IA32_INTR
+    printf("You have been do_intr here------------------------------------------------------\n");
 		// check for interrupt
 		do_intr();
 #endif
