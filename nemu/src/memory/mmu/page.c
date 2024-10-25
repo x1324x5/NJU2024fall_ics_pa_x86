@@ -15,7 +15,6 @@ paddr_t page_translate(laddr_t laddr)
 	        printf("%02x ",cpu.eip+i);
 	    }
 	    printf("\n");
-	    L
 	    asm volatile(".byte 0xF1");
 	}
 	assert(pde->present==1);
