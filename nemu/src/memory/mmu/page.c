@@ -16,6 +16,7 @@ paddr_t page_translate(laddr_t laddr)
 // 	    }
 // 	    printf("\n");
 // 	}
+`   printf(" %02x ",cpu.eip);
 	assert(pde->present==1);
 	assert(pte->present==1);
 	return padd;
