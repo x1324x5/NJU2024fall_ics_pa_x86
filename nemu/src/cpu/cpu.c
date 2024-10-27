@@ -68,7 +68,9 @@ void exec(uint32_t n)
 // 			printf("instr_len:%d\n",instr_len);
 			cpu.eip += instr_len;
 			n--;
-
+            if(cpu.eip==0xc0031f5f){
+                BREAK_POINT
+            }
 			if (hit_break_rerun)
 			{
 				resume_breakpoints();
