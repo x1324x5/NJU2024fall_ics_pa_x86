@@ -36,12 +36,11 @@ uint32_t loader()
 	ph = (void *)elf + elf->e_phoff;
 	eph = ph + elf->e_phnum;
 // 	BREAK_POINT
-    Log("%d-----------------------------------dwjidn------------------------",eph-ph);
 	for (; ph < eph; ph++)
 	{
 		if (ph->p_type == PT_LOAD)
 		{
-
+            BREAK_POINT
 			// remove this panic!!!
 // 			panic("Please implement the loader");
             uint8_t *st=(uint8_t *)mm_malloc(ph->p_vaddr,ph->p_memsz); //page
