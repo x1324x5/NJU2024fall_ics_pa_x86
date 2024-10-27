@@ -64,9 +64,6 @@ void exec(uint32_t n)
 	{
 		if(!is_nemu_hlt)
 		{
-		    if(cpu.eip==0xc0031f5f){
-                asm volatile(".byte 0xF1");
-            }
 			instr_len = exec_inst();
 // 			printf("instr_len:%d\n",instr_len);
 			cpu.eip += instr_len;
