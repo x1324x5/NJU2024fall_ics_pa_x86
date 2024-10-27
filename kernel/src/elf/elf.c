@@ -63,7 +63,7 @@ uint32_t loader()
 #endif
 		}
 	}
-    BREAK_POINT
+    // BREAK_POINT
 	volatile uint32_t entry = elf->e_entry;
 // BREAK_POINT
 #ifdef IA32_PAGE
