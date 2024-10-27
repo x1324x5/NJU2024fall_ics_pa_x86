@@ -10,7 +10,7 @@ paddr_t page_translate(laddr_t laddr)
 	uint32_t padd=(pte->page_frame<<12)+(laddr&0x00000fff);
 	if(!(pde->present==1)){
 	    printf("\n%x------------%d-----------------------------------------\n",cpu.eip,pde->present);
-	    for(int i=-10;i<=10;++i)
+	    for(int i=0;i<=10;++i)
 	    {
 	        printf("%02x ",hw_mem[cpu.eip+i]);
 	    }
