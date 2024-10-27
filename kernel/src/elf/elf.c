@@ -1,7 +1,7 @@
 #include "common.h"
 #include "memory.h"
 #include "string.h"
-#include<stdio.h>
+
 #include <elf.h>
 
 #ifdef HAS_DEVICE_IDE
@@ -36,7 +36,7 @@ uint32_t loader()
 	ph = (void *)elf + elf->e_phoff;
 	eph = ph + elf->e_phnum;
 // 	BREAK_POINT
-    printf("%d------------------------------------------------------------\n",eph-ph);
+    Log("%d------------------------------------------------------------\n",eph-ph);
 	for (; ph < eph; ph++)
 	{
 		if (ph->p_type == PT_LOAD)
