@@ -23,10 +23,14 @@ make_instr_impl_2op(mov, o, a, v)
 make_instr_func(mov_rm2s_w){
     int len=1;
     opr_src.data_size=16;
-    len+=modrm_rm(eip+1,&opr_src);
+    opr_dest.data_size=16;
+    len+=modrm_r_rm(eip+1,&opr_dest,&opr_src);
     operand_read(&opr_src);
-    cpu.segReg[3].val=opr_src.val;
-    load_sreg(3);
+    opr_dest.type=OPR_SREG;
+    opr_dest.val=opr_src.val;
+    operand_write(&opr_dest);
+    print_asm_2("mov","w",len,&opr_src,&opr_dest);
+    load_sreg(opr_dest.addr);
     return len;
 }
 
