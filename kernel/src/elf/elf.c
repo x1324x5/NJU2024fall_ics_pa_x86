@@ -25,6 +25,7 @@ uint32_t loader()
 	Log("ELF loading from hard disk.");
 #else
     // BREAK_POINT
+    BREAK_POINT
 	elf = (void *)0x0;
 // 	BREAK_POINT
 	Log("ELF loading from ram disk.");
@@ -63,7 +64,7 @@ uint32_t loader()
 	}
 
 	volatile uint32_t entry = elf->e_entry;
-BREAK_POINT
+// BREAK_POINT
 #ifdef IA32_PAGE
 	mm_malloc(KOFFSET - STACK_SIZE, STACK_SIZE);
 #ifdef HAS_DEVICE_VGA
