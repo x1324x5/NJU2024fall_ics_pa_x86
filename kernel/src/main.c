@@ -87,7 +87,7 @@ void init_cond()
 	video_mapping_write_test();
 #endif
 	/* Load the program. */
-	BREAK_POINT
+// 	BREAK_POINT
 	uint32_t eip = loader();
     // BREAK_POINT
 #ifdef HAS_DEVICE_VGA
