@@ -62,7 +62,7 @@ void laddr_write(laddr_t laddr, size_t len, uint32_t data)
 #else
     paddr_t padd=laddr;
     if(cpu.cr0.pg==1&&cpu.cr0.pe){
-        paddr=page_translate(laddr);
+        padd=page_translate(laddr);
     }
     paddr_write(padd,len,data);
 #endif
