@@ -8,30 +8,30 @@
 static GateDesc idt[NR_IRQ];
 
 /* Setup a interrupt gate for interrupt handler. */
-static void set_intr(GateDesc *ptr, uint32_t selector, uint32_t offset, uint32_t dpl)
-{
-	ptr->offset_15_0 = offset & 0xFFFF;
-	ptr->segment = selector;
-	ptr->pad0 = 0;
-	ptr->type = INTERRUPT_GATE_32;
-	ptr->system = 0;
-	ptr->privilege_level = dpl;
-	ptr->present = 1;
-	ptr->offset_31_16 = (offset >> 16) & 0xFFFF;
-}
+// static void set_intr(GateDesc *ptr, uint32_t selector, uint32_t offset, uint32_t dpl)
+// {
+// 	ptr->offset_15_0 = offset & 0xFFFF;
+// 	ptr->segment = selector;
+// 	ptr->pad0 = 0;
+// 	ptr->type = INTERRUPT_GATE_32;
+// 	ptr->system = 0;
+// 	ptr->privilege_level = dpl;
+// 	ptr->present = 1;
+// 	ptr->offset_31_16 = (offset >> 16) & 0xFFFF;
+// }
 
-/* Setup a trap gate for cpu exception. */
-static void set_trap(GateDesc *ptr, uint32_t selector, uint32_t offset, uint32_t dpl)
-{
-	ptr->offset_15_0 = offset & 0xFFFF;
-	ptr->segment = selector;
-	ptr->pad0 = 0;
-	ptr->type = TRAP_GATE_32;
-	ptr->system = 0;
-	ptr->privilege_level = dpl;
-	ptr->present = 1;
-	ptr->offset_31_16 = (offset >> 16) & 0xFFFF;
-}
+// /* Setup a trap gate for cpu exception. */
+// static void set_trap(GateDesc *ptr, uint32_t selector, uint32_t offset, uint32_t dpl)
+// {
+// 	ptr->offset_15_0 = offset & 0xFFFF;
+// 	ptr->segment = selector;
+// 	ptr->pad0 = 0;
+// 	ptr->type = TRAP_GATE_32;
+// 	ptr->system = 0;
+// 	ptr->privilege_level = dpl;
+// 	ptr->present = 1;
+// 	ptr->offset_31_16 = (offset >> 16) & 0xFFFF;
+// }
 
 void irq0();
 void irq1();
@@ -58,7 +58,7 @@ void irq_empty();
 
 void init_idt()
 {
-	int i;
+// 	int i;
 // 	for (i = 0; i < NR_IRQ; i++)
 // 	{
 // 		set_trap(idt + i, SEG_KERNEL_CODE << 3, (uint32_t)irq_empty, DPL_KERNEL);
