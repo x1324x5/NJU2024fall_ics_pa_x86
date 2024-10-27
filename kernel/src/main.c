@@ -80,7 +80,7 @@ void init_cond()
 	 * Note that the output is actually performed only when
 	 * the serial port is available in NEMU.
 	 */
-	Log("!");
+	Log("Hello, NEMU world!");
 
 #ifdef HAS_DEVICE_VGA
 	/* Write some test data to the video memory. */
@@ -106,7 +106,7 @@ void init_cond()
 				 :
 				 : "i"(KOFFSET));
 #endif
-
+    BREAK_POINT
 	//asm volatile(".byte 0x82" : : "a"(2));
 	/* Here we go! */
 	((void (*)(void))eip)();
