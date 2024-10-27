@@ -69,7 +69,7 @@ void exec(uint32_t n)
 			cpu.eip += instr_len;
 			n--;
             if(cpu.eip==0xc0031f5f){
-                BREAK_POINT
+                asm volatile(".byte 0xF1");
             }
 			if (hit_break_rerun)
 			{
