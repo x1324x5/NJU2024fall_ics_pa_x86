@@ -29,7 +29,7 @@ uint32_t loader()
 	elf = (void *)0x0;
 
 // 	Log("ELF loading from ram disk.");
-// 	BREAK_POINT 
+	BREAK_POINT 
 #endif
 	/* Load each program segment */
     
@@ -63,7 +63,7 @@ uint32_t loader()
 #endif
 		}
 	}
-    BREAK_POINT
+    // BREAK_POINT
 	volatile uint32_t entry = elf->e_entry;
 // BREAK_POINT
 #ifdef IA32_PAGE
@@ -73,6 +73,6 @@ uint32_t loader()
 #endif
 	write_cr3(get_ucr3());
 #endif
-    BREAK_POINT
+    // BREAK_POINT
 	return entry;
 }
