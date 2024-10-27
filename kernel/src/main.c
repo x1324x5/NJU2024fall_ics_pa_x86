@@ -87,6 +87,7 @@ void init_cond()
 	video_mapping_write_test();
 #endif
 	/* Load the program. */
+	BREAK_POINT
 	uint32_t eip = loader();
     // BREAK_POINT
 #ifdef HAS_DEVICE_VGA
@@ -98,7 +99,7 @@ void init_cond()
 	/* Clear the test data we just written in the video memory. */
 	video_mapping_clear();
 #endif
-    BREAK_POINT
+    
 #ifdef IA32_PAGE
 	/* Set the %esp for user program, which is one of the
 	 * convention of the "advanced" runtime environment. */
