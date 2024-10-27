@@ -98,7 +98,7 @@ void init_cond()
 	/* Clear the test data we just written in the video memory. */
 	video_mapping_clear();
 #endif
-
+    BREAK_POINT
 #ifdef IA32_PAGE
 	/* Set the %esp for user program, which is one of the
 	 * convention of the "advanced" runtime environment. */
@@ -106,7 +106,7 @@ void init_cond()
 				 :
 				 : "i"(KOFFSET));
 #endif
-    BREAK_POINT
+    
 	//asm volatile(".byte 0x82" : : "a"(2));
 	/* Here we go! */
 	((void (*)(void))eip)();
