@@ -25,9 +25,9 @@ uint32_t loader()
 	Log("ELF loading from hard disk.");
 #else
     // BREAK_POINT
-    BREAK_POINT
+    // BREAK_POINT
 	elf = (void *)0x0;
-// 	BREAK_POINT
+	BREAK_POINT
 	Log("ELF loading from ram disk.");
 // 	BREAK_POINT 
 #endif
