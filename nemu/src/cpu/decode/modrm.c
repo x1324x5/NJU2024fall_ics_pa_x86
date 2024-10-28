@@ -99,6 +99,9 @@ int case_mod_10(uint32_t eip, MODRM modrm, OPERAND *opr)
 	}
 	opr->addr = disp32 + (int32_t)opr->addr;
 	opr->mem_addr.disp = disp32;
+	if(cpu.eip==0xc0030b9c){
+        printf("You have made the disp safely and it is %x\n",disp32);
+    }
 	return len;
 }
 
