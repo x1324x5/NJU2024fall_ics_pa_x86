@@ -2,9 +2,22 @@
 
 static void instr_execute_2op() 
 {
+    if(cpu.eip==0xc0030b9c){
+        printf("You have reached execute safely\n");
+    }
 	operand_read(&opr_src);
+	if(cpu.eip==0xc0030b9c){
+        printf("You have made the opr_src safely\n");
+    }
 	opr_dest.val = opr_src.val;
+	if(cpu.eip==0xc0030b9c){
+        printf("You have made the mov safely\n");
+    }
 	operand_write(&opr_dest);
+	if(cpu.eip==0xc0030b9c){
+        printf("You have dong everything safely\n");
+    }
+	
 }
 
 make_instr_impl_2op(mov, r, rm, b)
