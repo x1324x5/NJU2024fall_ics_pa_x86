@@ -72,6 +72,9 @@ int case_mod_10(uint32_t eip, MODRM modrm, OPERAND *opr)
 {
 	int len = 0;
 	int32_t disp32 = 0;
+	if(cpu.eip==0xc0030b9c){
+        printf("You have made the disp safely and it is %x\n",disp32);
+    }
 	switch (modrm.rm)
 	{
 	case 4: //disp32 SIB
