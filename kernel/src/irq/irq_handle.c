@@ -34,7 +34,7 @@ void irq_handle(TrapFrame *tf)
 {
 	int irq = tf->irq;
     Log("");
-    BREAK_POINT
+    // BREAK_POINT
 	if (irq < 0)
 	{
 		panic("Unhandled exception!");
