@@ -33,7 +33,7 @@ void add_irq_handle(int irq, void (*func)(void))
 void irq_handle(TrapFrame *tf)
 {
 	int irq = tf->irq;
-    Log("You have been in the irq_handle");
+    // Log("You have been in the irq_handle");
 	if (irq < 0)
 	{
 		panic("Unhandled exception!");
