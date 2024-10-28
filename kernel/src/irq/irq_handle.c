@@ -40,8 +40,8 @@ void irq_handle(TrapFrame *tf)
 	}
 	else if (irq == 0x80)
 	{
-	    Log("You have been here irq 80");
-	    BREAK_POINT
+	   // Log("You have been here irq 80");
+	   // BREAK_POINT
 		do_syscall(tf);
 	}
 	else if (irq < 1000)
