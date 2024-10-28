@@ -74,7 +74,8 @@ void exec(uint32_t n)
 				resume_breakpoints();
 				hit_break_rerun = false;
 			}
-
+			if(cpu.eip>=0xc0000000)
+            {printf("%d\n",cpu.eip);}
 			// check for breakpoints
 			if (nemu_state == NEMU_BREAK)
 			{
