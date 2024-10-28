@@ -30,7 +30,7 @@ void raise_intr(uint8_t intr_no)
     operand_write(&tmp);
     
     GateDesc* gds=(GateDesc*)(hw_mem+page_translate(segment_translate(cpu.idtr.base+8*intr_no,SREG_DS)));
-    if(gds->type==INTERRUPT_GATE_32){
+    if(gds->type==0xe){
         cpu.eflags.IF=0;
     }
     
