@@ -78,7 +78,7 @@ uint32_t vaddr_read(vaddr_t vaddr, uint8_t sreg, size_t len)
     if(cpu.cr0.pe==1){
         laddr=segment_translate(vaddr,sreg);
     }
-    if((laddr&0x0000ffff) ==0xf7cb9120){
+    if((laddr&0x0000ffff) ==0x9120){
         printf("%x---\n",vaddr);
     }
 	return laddr_read(laddr, len);
@@ -94,7 +94,7 @@ void vaddr_write(vaddr_t vaddr, uint8_t sreg, size_t len, uint32_t data)
     uint32_t laddr=vaddr;
     if(cpu.cr0.pe==1)
         {laddr=segment_translate(vaddr,sreg);}
-    if((laddr&0x0000ffff) ==0xf7cb9120){
+    if((laddr&0x0000ffff) ==0x9120){
         printf("%x----------\n",vaddr);
     }
 	laddr_write(laddr, len, data);
