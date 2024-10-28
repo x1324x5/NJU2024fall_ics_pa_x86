@@ -28,7 +28,7 @@ make_instr_func(jmp_short){
     int8_t offset=rel.val;
     print_asm_1("jmp","",2,&rel);
     cpu.eip+=offset;
-    return 2;
+    return 0;
 }
 make_instr_func(jmp_far_imm){
     OPERAND seg,offset;
