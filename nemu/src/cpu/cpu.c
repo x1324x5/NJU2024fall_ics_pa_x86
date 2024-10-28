@@ -74,8 +74,7 @@ void exec(uint32_t n)
 				resume_breakpoints();
 				hit_break_rerun = false;
 			}
-			if(cpu.eip>=0xc0000000)
-            {printf("%x\n",cpu.eip);}
+
 			// check for breakpoints
 			if (nemu_state == NEMU_BREAK)
 			{
@@ -84,6 +83,8 @@ void exec(uint32_t n)
 				if (bp)
 				{
 					// found, then restore the original opcode
+					if(cpu.eip>=0xc0000000)
+                        {printf("%x-----%x\n",cpu.eip,bp->addr);}
 					vaddr_write(bp->addr, SREG_CS, 1, bp->ori_byte);
 					cpu.eip--;
 				}
