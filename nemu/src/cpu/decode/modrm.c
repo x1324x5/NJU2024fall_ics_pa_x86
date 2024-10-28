@@ -141,6 +141,9 @@ int parse_rm_32(uint32_t eip, MODRM modrm, OPERAND *opr)
 int modrm_r_rm(uint32_t eip, OPERAND *r, OPERAND *rm)
 {
 	MODRM modrm;
+	if(cpu.eip==0xc0030b9c){
+        printf("You have made the modrm_r_rm\n");
+    }
 	modrm.val = instr_fetch(eip, 1);
 	r->type = OPR_REG;
 	r->addr = modrm.reg_opcode;
