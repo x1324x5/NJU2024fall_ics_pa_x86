@@ -12,6 +12,9 @@ void operand_read(OPERAND *opr)
 		//assert(opr->sreg == SREG_DS || opr->sreg == SREG_SS ...);
 		// thank Peiwen Yu from NJU CS'16 for fixing the data size issue
 // 		printf("opr->data_size: %u\n",opr->data_size);
+        if(cpu.eip==0xc0030b9c){
+        printf("You have got to operand_read safely and it is %x and %d\n",opr->addr,opr->data_size);
+        }
 		opr->val = vaddr_read(opr->addr, opr->sreg, opr->data_size / 8);
 		break;
 	case OPR_IMM:
