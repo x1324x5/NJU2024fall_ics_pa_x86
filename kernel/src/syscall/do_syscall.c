@@ -46,6 +46,7 @@ static void sys_close(TrapFrame *tf)
 void do_syscall(TrapFrame *tf)
 {
     // Log("You have entered do_syscall here with %d",tf->eax);
+    Log("");
 	switch (tf->eax)
 	{
 	case 0:
