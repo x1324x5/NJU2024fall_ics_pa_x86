@@ -65,7 +65,7 @@ void exec(uint32_t n)
 		if(!is_nemu_hlt)
 		{
 			instr_len = exec_inst();
-// 			printf("instr_len:%d\n",instr_len);
+			printf("instr_len:%d\n",instr_len);
 			cpu.eip += instr_len;
 			n--;
             
