@@ -17,7 +17,7 @@ void raise_intr(uint8_t intr_no)
     tmp.val=cpu.eflags.val;
     operand_write(&tmp);
     
-    cpu.esp-=4;
+    cpu.esp-=2;
     tmp.data_size=32;
     tmp.addr=cpu.esp;
     tmp.val=cpu.segReg[1].val;
