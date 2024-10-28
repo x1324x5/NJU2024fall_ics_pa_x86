@@ -72,9 +72,6 @@ int case_mod_10(uint32_t eip, MODRM modrm, OPERAND *opr)
 {
 	int len = 0;
 	int32_t disp32 = 0;
-	if(cpu.eip==0xc0030b9c){
-        printf("You have made the disp safely and it is %x\n",disp32);
-    }
 	switch (modrm.rm)
 	{
 	case 4: //disp32 SIB
@@ -102,9 +99,6 @@ int case_mod_10(uint32_t eip, MODRM modrm, OPERAND *opr)
 	}
 	opr->addr = disp32 + (int32_t)opr->addr;
 	opr->mem_addr.disp = disp32;
-	if(cpu.eip==0xc0030b9c){
-        printf("You have made the disp safely and it is %x\n",disp32);
-    }
 	return len;
 }
 
@@ -141,13 +135,13 @@ int parse_rm_32(uint32_t eip, MODRM modrm, OPERAND *opr)
 int modrm_r_rm(uint32_t eip, OPERAND *r, OPERAND *rm)
 {
 	MODRM modrm;
-	if(cpu.eip==0xc0030b9c){
-        printf("You have made the modrm_r_rm\n");
-    }
 	modrm.val = instr_fetch(eip, 1);
 	r->type = OPR_REG;
 	r->addr = modrm.reg_opcode;
 	int len = parse_rm_32(eip, modrm, rm);
+	if(cpu.eip==0xc0030b9c){
+        printf("You have reached the end of modrm_r_rm safely and it is %d\n",len);
+    }
 	return len;
 }
 
