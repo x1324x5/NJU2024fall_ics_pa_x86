@@ -278,7 +278,7 @@ uint32_t eval(int p,int q,bool *success){
             return -eval(op+1,q,success);
         }
         else if(tokens[op].type==DEREF){
-#ifdef IA32_PAGE
+#ifndef IA32_PAGE
     return vaddr_read(eval(op+1,q,success)-0x100000,0x0,4);
 #else
     return vaddr_read(eval(op+1,q,success),0x0,4);
