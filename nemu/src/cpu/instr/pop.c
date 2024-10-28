@@ -42,5 +42,6 @@ make_instr_func(popa){
 
     po.addr = cpu.esp;
     operand_read(&po); cpu.eax = po.val; cpu.esp += size;
+    print_asm_0("popa","",len);
     return len;
 }

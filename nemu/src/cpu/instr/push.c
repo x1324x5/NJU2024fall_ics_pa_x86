@@ -40,5 +40,6 @@ make_instr_func(pusha){
         pu.val=regs[i];
         operand_write(&pu);
     }
+    print_asm_0("pusha","",len);
     return len;
 }
