@@ -33,6 +33,7 @@ void add_irq_handle(int irq, void (*func)(void))
 void irq_handle(TrapFrame *tf)
 {
 	int irq = tf->irq;
+	BREAK_POINT
     // Log("");
 	if (irq < 0)
 	{
@@ -41,7 +42,6 @@ void irq_handle(TrapFrame *tf)
 	else if (irq == 0x80)
 	{
 	   // Log("You have been here irq 80");
-	    BREAK_POINT
 		do_syscall(tf);
 	}
 	else if (irq < 1000)
