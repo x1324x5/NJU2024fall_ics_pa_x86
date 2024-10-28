@@ -139,9 +139,6 @@ int modrm_r_rm(uint32_t eip, OPERAND *r, OPERAND *rm)
 	r->type = OPR_REG;
 	r->addr = modrm.reg_opcode;
 	int len = parse_rm_32(eip, modrm, rm);
-	if(cpu.eip==0xc0030b9c){
-        printf("You have reached the end of modrm_r_rm safely and it is %d\n",len);
-    }
 	return len;
 }
 
