@@ -16,8 +16,8 @@ paddr_t page_translate(laddr_t laddr)
 	   // }
 	   // printf("\n");
 	}
-// 	assert(pde->present==1);
-// 	assert(pte->present==1);
+	assert(pde->present==1);
+	assert(pte->present==1);
 	return padd;
 #else
 	return tlb_read(laddr) | (laddr & PAGE_MASK);
