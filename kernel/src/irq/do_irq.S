@@ -34,7 +34,7 @@ asm_do_irq:
 	pushal
 
 	pushl %esp		# ???
-	call irq_handle
+	
 	
 	addl $4, %esp
 	popal
