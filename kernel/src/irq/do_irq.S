@@ -37,7 +37,6 @@ asm_do_irq:
 	call irq_handle
 	
 	addl $4, %esp
-	.byte 0xf1
 	popal
 	addl $8, %esp
 	iret
