@@ -26,15 +26,14 @@ make_instr_impl_1op(push,rm,v)
 make_instr_impl_1op(push,i,v)
 make_instr_impl_1op(push,i,b)
 make_instr_func(pusha){
-    int datasize=cpu.eflags.DF?16:32;
     int len=1;
     uint32_t tmp=cpu.esp;
     uint32_t regs[8]={cpu.eax,cpu.ecx,cpu.edx,cpu.ebx,tmp,cpu.ebp,cpu.esi,cpu.edi};
     for(int i=0;i<8;++i)   {
-        cpu.esp-=datasize/8;
+        cpu.esp-=data_size/8;
         OPERAND pu;
         pu.type=OPR_MEM;
-        pu.data_size=datasize;
+        pu.data_size=data_size;
         pu.addr=cpu.esp;
         pu.sreg=SREG_SS;
         pu.val=regs[i];
