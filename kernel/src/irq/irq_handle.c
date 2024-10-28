@@ -33,13 +33,14 @@ void add_irq_handle(int irq, void (*func)(void))
 void irq_handle(TrapFrame *tf)
 {
 	int irq = tf->irq;
-    // Log("You have been in the irq_handle");
+    Log("You have been in the irq_handle");
 	if (irq < 0)
 	{
 		panic("Unhandled exception!");
 	}
 	else if (irq == 0x80)
 	{
+	    Log("You have been here irq 80");
 		do_syscall(tf);
 	}
 	else if (irq < 1000)
